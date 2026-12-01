@@ -1276,6 +1276,8 @@ body .match-main > button { min-width: 0; padding-inline: 12px; padding-block: 8
 /* RSVP choice geometry is driven by its own space, including the sidebar split. */
 body .rsvp-panel { min-width: 0; container-type: inline-size; container-name: response; }
 body .rsvp-grid { min-width: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+body .rsvp-grid[data-choices="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+body[data-design] .rsvp-panel.rsvp-not-open { padding: 0; border: 0; background: transparent; }
 body .rsvp-choice[data-rsvp] { min-width: 0; }
 body .rsvp-choice[data-rsvp] > span { max-width: 100%; min-width: 0; }
 body .rsvp-choice[data-rsvp] > span > span { min-width: 0; white-space: normal; overflow-wrap: break-word; }
@@ -1823,11 +1825,12 @@ body .feature-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) 44
 body .feature-symbol { flex-shrink: 0; }
 body .feature-copy { overflow-wrap: anywhere; }
 body .feature-toggle { justify-self: end; }
-body .feature-guests { min-width: 0; }
+body .feature-guests, body .feature-answers { min-width: 0; }
 @container features (max-width: 23rem) {
   body .feature-row { grid-template-columns: minmax(0, 1fr) 44px 55px; gap: 4px 8px; padding: 10px 12px; }
   body .feature-row > .feature-symbol,
-  body .feature-guests .feature-symbol { display: none; }
+  body .feature-guests .feature-symbol,
+  body .feature-answers .feature-symbol { display: none; }
   body .feature-row > .feature-copy { grid-column: 1 / -1; grid-row: 1; }
   body .feature-row > .info-btn { grid-column: 2; grid-row: 2; }
   body .feature-row > .feature-toggle { grid-column: 3; grid-row: 2; }
@@ -2924,6 +2927,53 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
   "storyCanvasUnsupported": "Este navegador no puede exportar imágenes. Puedes copiar el texto del partido."
 });
     // STORY-CARD-I18N-V555-END
+    // 5.6.0: answer window and the Maybe switch.
+    Object.assign(I18N.en, {
+      grpAnswers: "Answers",
+      f_rsvpOpens: "Answers open",
+      fd_rsvpOpens: "When players can answer. Nobody can answer earlier.",
+      fi_rsvpOpens: "Match day: answers open at 6:00 AM on the day of the match (2 hours before kickoff if it starts before 8:00 AM). 24 hours or 7 days: answers open at the kickoff time one day or one week earlier. Spots go in the order answers arrive. Recurring matches show up a week ahead. Answers given before a change stay, and players can still withdraw them.",
+      rsvpOpens_matchday: "Match day 6 AM", rsvpOpens_24h: "24 hours before", rsvpOpens_7d: "7 days before",
+      f_featMaybe: "Maybe answer",
+      fd_featMaybe: "Adds Maybe next to In and Out.",
+      fi_featMaybe: "When on, players can answer Maybe. A Maybe doesn't hold a spot. When off, only In and Out are offered, and Maybe answers given earlier count as no answer. They come back if you switch this on again.",
+      needsMaybe: "Needs the Maybe answer",
+      f_msgDayBefore: "Reminder to answer",
+      fd_msgDayBefore: "Only if a match is short, once answers are open.",
+      fi_msgDayBefore: "Only for a match still under its minimum, to players who haven't answered. Sent around 10 AM the day before if answers are open by then, otherwise at 8:30 AM on match day. At most one per player per match. Away players are skipped. Links open a confirmation screen before changing an answer.",
+      answersOpenAt: "Answers open: {when}",
+      answersOpenSub: "Nobody can answer before then. Spots go in the order answers arrive.",
+      answersOpenKeep: "You answered {status} earlier. You can withdraw now, or change it once answers open.",
+      withdrawAnswer: "Withdraw my answer",
+      pillOpens: "Opens {when}",
+      laterMatches: "Later recurring matches",
+      laterMatchesHint: "Players see these a week ahead.",
+      seriesHelp: "Creates a match on each chosen weekday between the start and end dates. Players see each match a week ahead, and answers open as set in Features → Answers.",
+      hi_series: "A weekly series creates a match on each chosen weekday. Players see each match a week ahead; answers open as set in Features → Answers. Editing applies from the date you pick; stopping removes matches from that date and tells anyone who answered."
+    });
+    Object.assign(I18N.es, {
+      grpAnswers: "Respuestas",
+      f_rsvpOpens: "Las respuestas se abren",
+      fd_rsvpOpens: "Cuándo pueden responder los jugadores. Nadie puede responder antes.",
+      fi_rsvpOpens: "Día del partido: las respuestas se abren a las 6:00 AM del día del partido (2 horas antes si empieza antes de las 8:00 AM). 24 horas o 7 días: se abren a la hora del partido, un día o una semana antes. Los lugares se asignan por orden de respuesta. Los partidos recurrentes aparecen con una semana de anticipación. Las respuestas dadas antes de un cambio se mantienen y los jugadores pueden retirarlas.",
+      rsvpOpens_matchday: "Día del partido 6 AM", rsvpOpens_24h: "24 horas antes", rsvpOpens_7d: "7 días antes",
+      f_featMaybe: "Respuesta «Tal vez»",
+      fd_featMaybe: "Agrega «Tal vez» además de Voy y No voy.",
+      fi_featMaybe: "Si está activada, los jugadores pueden responder «Tal vez», que no reserva lugar. Si está desactivada, solo se ofrecen Voy y No voy, y las respuestas «Tal vez» anteriores cuentan como sin respuesta. Vuelven si la activas otra vez.",
+      needsMaybe: "Necesita la respuesta «Tal vez»",
+      f_msgDayBefore: "Recordatorio para responder",
+      fd_msgDayBefore: "Solo si faltan jugadores, con las respuestas abiertas.",
+      fi_msgDayBefore: "Solo para un partido que no llega al mínimo, a quienes no han respondido. Se envía sobre las 10 AM del día anterior si las respuestas ya están abiertas; si no, a las 8:30 AM del día del partido. Como máximo uno por jugador y partido. Omite a quienes están fuera. Los enlaces piden confirmación antes de cambiar una respuesta.",
+      answersOpenAt: "Las respuestas se abren: {when}",
+      answersOpenSub: "Nadie puede responder antes. Los lugares se asignan por orden de respuesta.",
+      answersOpenKeep: "Respondiste {status} antes. Puedes retirarte ahora o cambiarla cuando se abran las respuestas.",
+      withdrawAnswer: "Retirar mi respuesta",
+      pillOpens: "Abre {when}",
+      laterMatches: "Próximos partidos recurrentes",
+      laterMatchesHint: "Los jugadores los ven con una semana de anticipación.",
+      seriesHelp: "Crea un partido cada día elegido entre la fecha de inicio y la final. Los jugadores ven cada partido con una semana de anticipación y las respuestas se abren según Funciones → Respuestas.",
+      hi_series: "Una serie semanal crea un partido cada día elegido. Los jugadores ven cada partido con una semana de anticipación; las respuestas se abren según Funciones → Respuestas. Los cambios se aplican desde la fecha que elijas; detenerla quita los partidos desde esa fecha y avisa a quienes respondieron."
+    });
     function t(key, params) {
       const dict = I18N[currentLang] || I18N.en;
       let s = dict[key] !== undefined ? dict[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key);
@@ -2938,7 +2988,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
     const SITE_URL = "https://pitchpulseleague.github.io/soccer/";
     const SYSTEM_ADMIN_EMAIL = "pitchpulseleague@gmail.com";
     const PROTECTED_ADMINS = ["pitchpulseleague@gmail.com", "ralph@me.com"];
-    const APP_VERSION = "5.5.6";
+    const APP_VERSION = "5.6.0";
 
     const ASSET_VERSION = "5.0";
     const ICON_192_FILE = "pitch-pulse-01-classic-stitched-192.png?v=" + ASSET_VERSION;
@@ -3070,6 +3120,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
     try { if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", function() { if (themePref === "auto") applyThemeAndLanguageUI(); }); } catch (e) {}
     let authEpoch = 0;
     let serverClockOffsetMs = 0;
+    let closedAnswerKey = "";   // matches whose answers were still closed at the last redraw
     let currentUser = null;
     let authStorageSessionOnly = false;
     try {
@@ -3109,9 +3160,10 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
     let pendingInvite = null;
     let pushVaultState = null;
 
-    // A new league starts with just the core: who's coming, maybe or out, and guests.
+    // A new league starts with just the core: who's coming, who's out, and guests.
     const EMPTY_APP = {
       settings: { teamAName: "White", teamAShirt: "white", teamBName: "Dark", teamBShirt: "black", defaultMin: 14, defaultMax: 18, maxGuests: 3,
+        rsvpOpens: "matchday", featMaybe: false,
         featTeams: false, featScores: false, featMotm: false, featAttendance: false, featLateDrops: false, trackBall: false, trackPinnies: false, trackGK: false,
         featArrival: false, featCaptains: false, featAnnouncements: true, featWeather: true, featCalendar: true, featStoryCards: false, featRules: true,
         msgDayBefore: true, msgMatchDay: true, msgGameOn: true, msgConfirm: false, msgMaybeMorning: true, msgTwoHour: false, msgOneHour: true },
@@ -3140,6 +3192,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       if (!storedSessionMatchesCurrentUser()) { syncPushAuthFromStorage(); return false; }
       appData = normalizeAppData(d);
       if (Number.isFinite(Number(d.serverNowMs)) && Number(d.serverNowMs) > 0) serverClockOffsetMs = Number(d.serverNowMs) - Date.now();
+      closedAnswerKey = closedAnswerWindows();
       if (d.user && currentUser && String(d.user.email || "").toLowerCase() === myEmail()) {
         currentUser = Object.assign({}, currentUser, d.user);
         currentUser.pushExternalId = validPushExternalId(d.user.pushExternalId);
@@ -3272,6 +3325,33 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       if (g.Date === today) return t("todayAt", { time: fmtTime(g.Time) });
       if (g.Date === addDaysIso(today, 1)) return t("tomorrowAt", { time: fmtTime(g.Time) });
       return fmtDate(g.Date) + " · " + fmtTime(g.Time);
+    }
+    // Answers open on a schedule (Admin → Features → Answers). The server enforces it; the page
+    // explains it, and the minute timer redraws the list when a visible match opens.
+    const SERIES_VISIBLE_DAYS = 7;
+    function maybeOn() { return F("featMaybe"); }
+    function answersOpenAtMs(g) { const ms = Number(g && g.answersOpenAtMs); return Number.isFinite(ms) && ms > 0 ? ms : 0; }
+    function answersNotOpenYet(g) { const ms = answersOpenAtMs(g); return !!ms && leagueNowMs() < ms; }
+    function leagueWallClock(ms) {
+      try {
+        const parts = new Intl.DateTimeFormat("en-US", { timeZone: leagueTimeZone(), year: "numeric", month: "2-digit", day: "2-digit", hour: "numeric", minute: "2-digit", hour12: true }).formatToParts(new Date(ms));
+        const v = function(k) { const p = parts.find(function(x) { return x.type === k; }); return p ? p.value : ""; };
+        return { Date: v("year") + "-" + v("month") + "-" + v("day"), Time: v("hour") + ":" + v("minute") + " " + String(v("dayPeriod")).toUpperCase() };
+      } catch (e) { return { Date: getTodayIso(), Time: "" }; }
+    }
+    // "Today · 6:00 AM", "Tomorrow · 12:15 PM" or "Mon, Nov 9 · 12:15 PM" in league time.
+    function answersOpenWhen(g) { return whenLabel(leagueWallClock(answersOpenAtMs(g))); }
+    // Short form for the status pill: "6:00 AM" today, "Thu 6:00 AM" within the week, else "Nov 19 12:15 PM".
+    function answersOpenShort(g) {
+      const w = leagueWallClock(answersOpenAtMs(g)), today = getTodayIso();
+      if (w.Date === today) return fmtTime(w.Time);
+      const day = w.Date <= addDaysIso(today, 6) ? fmtDate(w.Date, { weekday: "short" }) : fmtDate(w.Date, { month: "short", day: "numeric" });
+      return day + " " + fmtTime(w.Time);
+    }
+    // Recurring matches appear a week ahead. Admins reach later dates under Manage games.
+    function beyondSeriesHorizon(g) { return !!(g && g.SeriesID) && String(g.Date) > addDaysIso(getTodayIso(), SERIES_VISIBLE_DAYS); }
+    function closedAnswerWindows() {
+      return (appData.games || []).filter(answersNotOpenYet).map(function(g) { return String(g.GameID); }).join("|");
     }
     function timingLabel(note) {
       const map = { "": t("timingOnTime"), "Running ~5m Late": t("timingLate5"), "Running ~10m Late": t("timingLate10"), "Running 15m+ Late": t("timingLate15"),
@@ -3435,6 +3515,8 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
     setInterval(function() {
       if (document.visibilityState !== "visible" || !currentUser) return;
       updateFinalHourCard();
+      const closed = closedAnswerWindows();
+      if (closed !== closedAnswerKey && !editingSurfaceBusy()) { closedAnswerKey = closed; renderCurrentTab(); }
       if (automaticSyncDue()) syncFromBackend(false);
     }, 60000);
 
@@ -4447,6 +4529,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       const m = meta || gameMeta(game);
       if (!currentUser || m.isSysAdmin || m.isCancelled || m.locked || m.ended) return "";
       if (m.myEntry && m.myEntry.needsReconfirm) return "reconfirm";
+      if (m.notOpenYet) return "";
       return !m.myStatus ? "answer" : "";
     }
     function rsvpAttentionKind(game, meta) {
@@ -4751,6 +4834,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       if (currentUser.isAdmin) {
         const series = appData.recurring || [];
         const past = (appData.games || []).filter(function(game) { return game.Date < getTodayIso(); }).slice().reverse().slice(0, 15);
+        const later = (appData.games || []).filter(beyondSeriesHorizon).slice().sort(function(a, b) { return gameStartDate(a) - gameStartDate(b); });
         const noFields = activeFields().length === 0;
         const body = `${noFields ? `<p class="text-sm text-amber-300 mb-2">${escHtml(t("needFieldFirst"))} <button type="button" class="tap px-2 font-bold" onclick="openSetupSection('fields')">${escHtml(t("addField"))}</button></p>` : ""}
           <div class="game-create-actions">
@@ -4758,6 +4842,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
             <button type="button" class="tap-lg seg-off rounded-2xl px-3 text-sm font-bold" onclick="startSchedule('series')">${ic("repeat","w-4 h-4")}${escHtml(t("newRecurringSeries"))}</button>
           </div>
           ${setupDisclosure("series", "repeat", t("recurringSeries"), "", renderAdminSeries(true), series.length)}
+          ${later.length ? setupDisclosure("latergames", "calendar", t("laterMatches"), t("laterMatchesHint"), `<div class="space-y-1.5">${later.map(adminGameRow).join("")}</div>`, later.length) : ""}
           ${past.length ? setupDisclosure("pastgames", "clock", t("pastMatches"), "", `<div class="space-y-1.5">${past.map(adminGameRow).join("")}</div>`, past.length) : ""}`;
         tools += setupDisclosure("games", "sliders", t("manageGames"), "", body);
       }
@@ -4931,8 +5016,9 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       const kickedOff = hasKickedOff(game);
       const pendingReconfirmCount = Number(game.pendingReconfirmCount !== undefined ? game.pendingReconfirmCount : yesList.reduce(function(n,r){return n+(r.needsReconfirm?1+(r.guestNames||[]).length:0);},0));
       const confirmedCount = Number(game.confirmedCount !== undefined ? game.confirmedCount : Math.max(0,yesCount-pendingReconfirmCount));
+      const notOpenYet = !isCancelled && !locked && answersNotOpenYet(game);
       return {
-        roster, myEntry, myStatus: myEntry ? myEntry.status : "", yesList, waitlist, maybeList, noList, isCancelled,
+        roster, myEntry, myStatus: myEntry ? myEntry.status : "", yesList, waitlist, maybeList, noList, isCancelled, notOpenYet,
         yesCount, confirmedCount, pendingReconfirmCount, maxCap, minThreshold, isFull: yesCount >= maxCap, isConfirmed: !isCancelled && confirmedCount >= minThreshold,
         myWaitPos: myEntry && myEntry.status === "Waitlist" ? waitlist.findIndex(function(r) { return r.email === me; }) + 1 : 0,
         isGameCaptain, canManage, locked, lockReason: game.lockReason || "", kickedOff,
@@ -4953,6 +5039,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       else if (game.hasScore) { cls = "bg-slate-800 text-slate-200"; txt = t("pillFinal"); }
       else if (m.kickedOff && m.ended) { cls = "bg-slate-800 text-slate-200"; txt = t("pillFinished"); }
       else if (m.kickedOff) { cls = m.isConfirmed ? "bg-rose-500/20 text-rose-300 border border-rose-500/40" : "bg-amber-500/20 text-amber-300 border border-amber-500/40"; txt = m.isConfirmed ? t("pillLive") : t("pillNotConfirmed"); }
+      else if (m.notOpenYet) { cls = "bg-slate-800 text-slate-200"; txt = t("pillOpens", { when: answersOpenShort(game) }); }
       else if (m.isFull) { cls = "bg-sky-500/20 text-sky-300 border border-sky-500/40"; txt = m.waitlist.length ? t("pillFull", { n: m.waitlist.length }) : t("pillFullNoWait"); }
       else if (m.isConfirmed) { cls = "bg-[#00f59b]/20 text-[#00f59b] border border-[#00f59b]/40"; txt = t("pillOn"); }
       return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide ${cls}"><span class="status-dot"></span>${escHtml(txt)}</span>`;
@@ -4966,6 +5053,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
         Maybe: ["bg-amber-500/20 text-amber-300 border border-amber-500/40", "help", t("chipMaybe")],
         No: ["bg-slate-800 text-slate-300", "xCircle", t("chipOut")]
       };
+      if (m.notOpenYet && !map[m.myStatus]) return ""; // the status pill already says when answers open
       const v = map[m.myStatus] || ["bg-slate-800 text-slate-300", "", t("chipNoAnswer")];
       return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${v[0]}">${v[1] ? ic(v[1], "w-3.5 h-3.5", 2.6) : ""}${escHtml(v[2])}</span>`;
     }
@@ -5158,6 +5246,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       if (!game) { showToast(t("hourMatchGone"), true); return false; }
       const past = String(game.Date) < getTodayIso();
       if (past && !standingsOn()) { showToast(t("hourMatchGone")); return false; }
+      if (!past && beyondSeriesHorizon(game) && currentUser.isAdmin) { openOrganizerTools(gameId); return true; }
       if (past) navigateTab("history");
       else {
         const days = Math.ceil((Date.parse(String(game.Date) + "T12:00:00Z") - Date.parse(getTodayIso() + "T12:00:00Z")) / 86400000);
@@ -5226,7 +5315,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
     // =========================================================================
     function upcomingGames() {
       const today = getTodayIso();
-      return (appData.games || []).filter(function(g) { return String(g.Date) >= today; }).slice().sort(function(a,b){
+      return (appData.games || []).filter(function(g) { return String(g.Date) >= today && !beyondSeriesHorizon(g); }).slice().sort(function(a,b){
         const doneA=isGameDisplayFinished(a),doneB=isGameDisplayFinished(b);
         return Number(doneA)-Number(doneB) || gameStartDate(a)-gameStartDate(b);
       });
@@ -5399,6 +5488,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
           <div class="mt-1 text-slate-400">${escHtml(t("yourAnswer"))}: <b class="text-white">${escHtml(statusWord(m.myStatus))}</b></div></div>`;
       }
       const attention = rsvpReplyState(game, m);
+      if (m.notOpenYet) return renderAnswersNotOpen(game, m, attention);
       let html = `<div class="rsvp-panel mt-4" data-game-id="${escHtml(id)}" data-attention="${attention}">`;
       if (m.myEntry && m.myEntry.needsReconfirm) {
         const keep = m.myStatus === "Maybe" ? "Maybe" : "Yes";
@@ -5422,15 +5512,38 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
           <span class="inline-flex items-center justify-center gap-1.5 text-[15px] leading-tight text-center">${ic(icon, "w-[18px] h-[18px]", 2.6)}<span>${escHtml(label)}</span></span></button>`;
       };
       html += `<div class="rsvp-heading text-sm font-bold text-white mb-2">${escHtml(t(m.ended ? "correctAnswer" : "yourAnswer"))}${attention ? `<span class="rsvp-attention-label">${escHtml(t(attention === "reconfirm" ? "replyReconfirm" : "replyNeeded"))}</span>` : ""}</div>
-        <div class="rsvp-grid grid grid-cols-3 gap-2" role="group" aria-label="${escHtml(t("rsvpPrompt"))}">
+        <div class="rsvp-grid grid ${maybeOn() ? "grid-cols-3" : "grid-cols-2"} gap-2" data-choices="${maybeOn() ? 3 : 2}" role="group" aria-label="${escHtml(t("rsvpPrompt"))}">
           ${btn("Yes", waitingFull || (m.isFull && m.myStatus !== "Yes") ? "hourglass" : "check", yesLabel, m.yesCount + "/" + m.maxCap, m.myStatus === "Waitlist" ? "bg-sky-500 text-white border-sky-400" : "bg-[#00f59b] text-[#070b09] border-[#00f59b]")}
-          ${btn("Maybe", "help", t("rsvpMaybe"), m.maybeList.length, "bg-amber-400 text-[#070b09] border-amber-400")}
+          ${maybeOn() ? btn("Maybe", "help", t("rsvpMaybe"), m.maybeList.length, "bg-amber-400 text-[#070b09] border-amber-400") : ""}
           ${btn("No", "x", t("rsvpOut"), m.noList.length, "bg-rose-500 text-white border-rose-500")}
         </div>
         <p class="rsvp-status text-sm text-slate-300 mt-2" role="status">${escHtml(isGameSaving(id) ? t("savingAnswer") : myStatusSentence(m))}</p>`;
       if (m.myStatus === "Yes" && m.myEntry) html += renderMyExtras(game, m);
       html += `</div>`;
       return html;
+    }
+    // Before answers open: when they open, and the one thing allowed now. A player who
+    // answered earlier can keep (reconfirm) or withdraw that answer; nobody can add one.
+    function renderAnswersNotOpen(game, m, attention) {
+      const id = String(game.GameID);
+      let html = `<div class="rsvp-panel rsvp-not-open mt-4" data-game-id="${escHtml(id)}" data-attention="${attention}">
+        <div class="p-3.5 rounded-2xl bg-[#0b130f] border border-emerald-950 text-sm">
+          <div class="flex items-center gap-1.5 font-bold text-white">${ic("clock", "w-4 h-4")}<span>${escHtml(t("answersOpenAt", { when: answersOpenWhen(game) }))}</span></div>
+          <p class="mt-1 text-slate-300">${escHtml(m.myStatus ? t("answersOpenKeep", { status: statusWord(m.myStatus) }) : t("answersOpenSub"))}</p>
+        </div>`;
+      if (m.myEntry && m.myEntry.needsReconfirm) {
+        const keep = m.myStatus === "Maybe" ? "Maybe" : "Yes";
+        html += `<div class="mt-2 p-3 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-sm">
+          <b>${escHtml(t("reconfirmHint"))}</b>
+          <div class="grid grid-cols-2 gap-2 mt-2">
+            <button type="button" onclick="onRsvpTap('${escJsArg(id)}','${keep}')" class="tap rounded-xl neon-btn text-sm">${escHtml(keep === "Maybe" ? t("stillMaybe") : t("stillIn"))}</button>
+            <button type="button" onclick="onRsvpTap('${escJsArg(id)}','No')" class="tap rounded-xl bg-rose-950 text-rose-300 font-bold text-sm">${escHtml(t("cantMakeIt"))}</button>
+          </div></div>`;
+      } else if (m.myStatus && m.myStatus !== "No") {
+        html += `<button type="button" onclick="onRsvpTap('${escJsArg(id)}','No')" ${isGameSaving(id) ? "disabled" : ""} class="tap-lg w-full mt-2 rounded-2xl bg-rose-950 text-rose-300 font-bold text-sm">${escHtml(t("withdrawAnswer"))}</button>`;
+      }
+      if (isGameSaving(id)) html += `<p class="rsvp-status text-sm text-slate-300 mt-2" role="status">${escHtml(t("savingAnswer"))}</p>`;
+      return html + `</div>`;
     }
     function statusWord(st) {
       return { Yes: t("statusYes"), Maybe: t("statusMaybe"), No: t("statusNo"), Waitlist: t("statusWaitlist") }[st] || t("statusNone");
@@ -5545,7 +5658,8 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
     function setRosterSubTab(gameId, sub) { triggerHaptic(); rosterSubTabByGame[gameId] = sub; renderCurrentTab(); animateNavigationSurface(byId("roster-panel-" + gameId), "filter"); }
     function renderRosterTabs(game, m) {
       const id = String(game.GameID);
-      const active = rosterSubTabByGame[id] || "yes";
+      const showMaybe = maybeOn() || m.maybeList.length > 0;
+      const chosen = rosterSubTabByGame[id] || "yes", active = chosen === "maybe" && !showMaybe ? "yes" : chosen;
       const teamsOn = gf(game, "teams"), arrival = gf(game, "arrival");
       const fBall = gf(game, "ball"), fPin = gf(game, "pinnies"), fGk = gf(game, "gk");
       const cards = playerCardsOpen();
@@ -5571,8 +5685,8 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       const body = list.length ? `<div class="roster-list ${active==="yes" ? "grid grid-cols-1 sm:grid-cols-2 gap-1.5" : "space-y-1.5"}">${visible.map(function(r,i){return row(r,active==="yes"||active==="waitlist"?i:undefined);}).join("")}</div>` : `<p class="text-sm text-slate-500 italic">${escHtml(t(active==="yes"?"noneYet":"noneWord"))}</p>`;
       return `<section class="roster-section mt-4">
         <h3 class="text-sm font-bold text-white mb-1.5">${escHtml(t("rosterHeading"))}</h3>
-        <div class="grid ${showWait ? "grid-cols-4" : "grid-cols-3"} gap-1.5 mb-2" role="tablist" aria-label="${escHtml(t("rosterHeading"))}">
-          ${tab("yes","check",t("rosterGoing"),m.yesCount)}${showWait?tab("waitlist","hourglass",t("tabWaitlist"),m.waitlist.length):""}${tab("maybe","help",t("tabMaybe"),m.maybeList.length)}${tab("no","x",t("tabNo"),m.noList.length)}
+        <div class="grid ${["grid-cols-2", "grid-cols-3", "grid-cols-4"][Number(showWait) + Number(showMaybe)]} gap-1.5 mb-2" role="tablist" aria-label="${escHtml(t("rosterHeading"))}">
+          ${tab("yes","check",t("rosterGoing"),m.yesCount)}${showWait?tab("waitlist","hourglass",t("tabWaitlist"),m.waitlist.length):""}${showMaybe?tab("maybe","help",t("tabMaybe"),m.maybeList.length):""}${tab("no","x",t("tabNo"),m.noList.length)}
         </div>
         <div id="roster-panel-${escHtml(id)}" role="tabpanel" aria-labelledby="roster-tab-${escHtml(id)}-${active}">${body}</div>
         ${active==="waitlist"&&list.length?`<p class="text-xs text-sky-300 mt-2">${escHtml(t("waitlistHint"))}</p>`:""}
@@ -6018,7 +6132,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
         }
       } else {
         if (gf(g, "teams")) rows.push(toolRow("shirt", t("toolTeams"), g.teams ? t("toolTeamsSubEdit") : t("toolTeamsSub"), `openTeamsSheet('${id}')`, { disabledReason: m.yesCount < 2 ? t("reasonNeed2") : "" }));
-        rows.push(toolRow("bell", t("toolNudge", { n: g.unrespondedCount || 0 }), t("toolNudgeSub"), `confirmNudge('${id}')`, { disabledReason: m.kickedOff || m.locked ? t("reasonKickedOff") : (!(g.unrespondedCount > 0) ? t("reasonAllAnswered") : "") }));
+        rows.push(toolRow("bell", t("toolNudge", { n: g.unrespondedCount || 0 }), t("toolNudgeSub"), `confirmNudge('${id}')`, { disabledReason: m.kickedOff || m.locked ? t("reasonKickedOff") : (m.notOpenYet ? t("answersOpenAt", { when: answersOpenWhen(g) }) : (!(g.unrespondedCount > 0) ? t("reasonAllAnswered") : "")) }));
         if (gf(g, "announcements")) rows.push(toolRow("megaphone", t("toolBlast"), t("toolBlastSub"), `openBlastSheet('${id}')`));
         if (gf(g, "attendance")) rows.push(toolRow("clipboard", t("toolAttendance"), t("toolAttendanceSub"), `openAttendanceSheet('${id}')`, { disabledReason: g.Date > today ? t("reasonMatchDay") : "" }));
         if (gf(g, "scores")) rows.push(toolRow("trophy", g.hasScore ? t("toolScoreEdit") : t("toolScore"), t("toolScoreSub"), `openScoreSheet('${id}')`, { disabledReason: !m.kickedOff ? t("reasonAfterKickoff") : "" }));
@@ -7050,6 +7164,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
 
     // ---- Features (league-wide switches, applied right away) ----------------
     const FEATURE_GROUPS = [
+      ["grpAnswers", ["rsvpOpens", "featMaybe"]],
       ["grpMatchDay", ["featTeams", "trackBall", "trackPinnies", "trackGK", "featArrival", "featCaptains", "featAnnouncements", "featSmallSided"]],
       ["grpAfter", ["featScores", "featMotm", "featAttendance", "featLateDrops"]],
       ["grpCard", ["featWeather", "featCalendar", "featStoryCards", "featRules"]],
@@ -7058,15 +7173,30 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
     ];
     const FEATURE_ICONS = { featTeams: "shirt", trackBall: "ball", trackPinnies: "vest", trackGK: "glove", featArrival: "clock", featCaptains: "shield", featAnnouncements: "megaphone", featSmallSided: "bolt",
       featScores: "trophy", featMotm: "star", featAttendance: "clipboard", featLateDrops: "alert", featWeather: "cloud", featCalendar: "calendar", featStoryCards: "image", featRules: "book",
-      maxGuests: "users", msgDayBefore: "mail", msgMatchDay: "bell", msgGameOn: "checkCircle", msgConfirm: "check", msgMaybeMorning: "help", msgTwoHour: "clock", msgOneHour: "clock" };
+      rsvpOpens: "clock", featMaybe: "help", maxGuests: "users", msgDayBefore: "mail", msgMatchDay: "bell", msgGameOn: "checkCircle", msgConfirm: "check", msgMaybeMorning: "help", msgTwoHour: "clock", msgOneHour: "clock" };
     function featureBlockedReason(key) {
       const s = S();
       if (key === "featScores" && !s.featTeams) return t("needsTeams");
       if (key === "featMotm" && !s.featScores) return t("needsScores");
+      if (key === "msgMaybeMorning" && !s.featMaybe) return t("needsMaybe");
       return "";
     }
     function featureRow(key) {
       const iconBox = `<span class="feature-symbol w-9 h-9 shrink-0 rounded-xl bg-emerald-950 text-[#00f59b] inline-flex items-center justify-center">${ic(FEATURE_ICONS[key], "w-[18px] h-[18px]")}</span>`;
+      if (key === "rsvpOpens") {
+        const current = ["matchday", "24h", "7d"].indexOf(S().rsvpOpens) === -1 ? "matchday" : S().rsvpOpens;
+        return `<div class="feature-answers pl-3 pr-1.5 py-1.5 rounded-2xl bg-[#0b130f] border border-emerald-950">
+          <div class="flex items-center gap-2">
+            ${iconBox}
+            <div class="min-w-0 flex-1 py-1"><span class="block text-sm font-bold text-white">${escHtml(t("f_rsvpOpens"))}</span><span class="block text-xs text-slate-400 leading-snug">${escHtml(t("fd_rsvpOpens"))}</span></div>
+            ${infoBtn("fi_rsvpOpens", t("f_rsvpOpens"))}
+          </div>
+          <div id="ft-rsvpOpens" class="grid grid-cols-3 gap-1.5 mt-1.5 mb-1 pr-1.5" role="radiogroup" aria-label="${escHtml(t("f_rsvpOpens"))}">${["matchday", "24h", "7d"].map(function(v) {
+            const on = v === current;
+            return `<button type="button" role="radio" aria-checked="${on}" onclick="setFeature('rsvpOpens', '${v}')" class="tap rounded-xl border text-sm font-extrabold leading-tight px-1 ${on ? "bg-emerald-950 text-[#00f59b] border-[#00f59b]/60" : "seg-off"}">${escHtml(t("rsvpOpens_" + v))}</button>`;
+          }).join("")}</div>
+        </div>`;
+      }
       if (key === "maxGuests") {
         const n = maxGuests();
         return `<div class="feature-guests pl-3 pr-1.5 py-1.5 rounded-2xl bg-[#0b130f] border border-emerald-950">
@@ -7220,6 +7350,8 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       const m = gameMeta(g);
       if (m.isCancelled) { showToast(t("errCancelledMatch"), true); return; }
       if (m.locked) { showToast(m.lockReason === "scored" ? t("lockedScored") : t("lockedPast"), true); return; }
+      if (status === "Maybe" && !maybeOn()) return;
+      if (m.notOpenYet && !(m.myStatus && (status === "No" || status === m.myStatus))) { showToast(t("answersOpenAt", { when: answersOpenWhen(g) }), true); return; }
       if (status === "Yes" && m.myStatus === "Waitlist" && m.isFull) { showToast(t("sentWaitlist", { n: m.myWaitPos })); return; }
       // the same answer again is how you confirm it still stands after a time/place change
       if (status === m.myStatus && !(m.myEntry && m.myEntry.needsReconfirm)) { showToast(t("alreadyAnswered", { status: statusWord(status) })); return; }
@@ -7261,7 +7393,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
             const refreshed=await reconcileUncertainSave();const fresh=findGame(gameId),entry=fresh&&(fresh.roster||[]).find(function(r){return r.email===myEmail();});
             if(refreshed&&entry&&((entry.status===status&&(["Yes","Maybe"].indexOf(status)===-1||entry.needsReconfirm===false))||(status==="Yes"&&entry.status==="Waitlist")))showToast(t("saveVerified",{status:statusWord(entry.status)}));
             else showToast(t("saveUncertain"),true);
-          }else if(res&&res.error)showToast(res.error,true);
+          }else if(res&&res.error){showToast(res.error,true);if(res.notOpenYet||res.maybeOff)syncFromBackend(false);}
         });
       }finally{delete pendingGameChanges[gameId];renderCurrentTab();}
     }
@@ -7298,7 +7430,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       if(pendingEmailAnswer!==a || a.previewSeq!==previewSeq || a.status!==requestedStatus || (res&&res.staleAuth))return;
       if(!res||!res.success){
         renderSheetModal(`${sheetHeader(escHtml(t("eaConfirmTitle")),"","mail")}<p class="text-sm text-slate-300 mb-3">${escHtml(res&&res.badLink?t("eaBadLink"):(res&&res.error)||t("eaPreviewFailed"))}</p>
-          ${res&&res.badLink?"":`<button type="button" onclick="loadEmailAnswerPreview()" class="tap-lg w-full mb-2 rounded-2xl bg-slate-800 text-slate-200 font-bold">${escHtml(t("eaRetry"))}</button>`}
+          ${res&&(res.badLink||res.notOpenYet||res.maybeOff)?"":`<button type="button" onclick="loadEmailAnswerPreview()" class="tap-lg w-full mb-2 rounded-2xl bg-slate-800 text-slate-200 font-bold">${escHtml(t("eaRetry"))}</button>`}
           <button type="button" onclick="closeEmailAnswer(false);${currentUser?"switchTab('upcoming')":"showLoginModal('"+escJsArg(a.email)+"')"}" class="tap-lg w-full rounded-2xl neon-btn">${escHtml(currentUser?t("eaOpenApp"):t("eaLoginToSee"))}</button>
           <button type="button" onclick="closeEmailAnswer(false)" class="tap w-full mt-2 text-slate-300 font-bold">${escHtml(t("closeBtn"))}</button>`,"max-w-sm");return;
       }
@@ -7364,6 +7496,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
         No: ["xCircle", "bg-slate-800 text-slate-300", t("eaOut", { name: first })]
       }[fin] || ["check", "bg-[#00f59b]/20 text-[#00f59b]", t("saved")];
       const confirmed = Number(g.confirmedCount === undefined ? g.yesCount : g.confirmedCount) >= Number(g.MinThreshold);
+      const emailMaybeOn = res.maybeOn !== undefined ? !!res.maybeOn : !!((a.preview && a.preview.maybeOn) || maybeOn());
       const segBtn = function(status, icon, label) {
         const on = fin === status || (status === "Yes" && fin === "Waitlist");
         return `<button type="button" id="ea-${status}" onclick="showEmailAnswerConfirmation('${status}')" aria-pressed="${on}" class="tap-lg rounded-2xl border font-extrabold text-sm inline-flex items-center justify-center gap-1.5 ${on ? "bg-emerald-950 text-[#00f59b] border-[#00f59b]/60" : "seg-off"}">${ic(icon, "w-4 h-4", 2.6)}${escHtml(label)}</button>`;
@@ -7381,7 +7514,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
           <div class="mt-2 text-sm font-bold ${confirmed ? "text-[#00f59b]" : "text-amber-300"}">${g.yesCount}/${g.MaxCap} ${escHtml(t("playersIn"))} · ${escHtml(confirmed ? t("pillOn") : t("pillNeeds", { n: Math.max(0, Number(g.MinThreshold) - Number(g.confirmedCount === undefined ? g.yesCount : g.confirmedCount)) }))}</div>
         </div>
         <div class="mt-4 text-xs font-bold uppercase tracking-wide text-slate-400 mb-1.5">${escHtml(t("eaChange"))}</div>
-        <div class="grid grid-cols-3 gap-2 mb-4">${segBtn("Yes", "check", t("rsvpIn"))}${segBtn("Maybe", "help", t("rsvpMaybe"))}${segBtn("No", "x", t("rsvpOut"))}</div>
+        <div class="grid ${emailMaybeOn ? "grid-cols-3" : "grid-cols-2"} gap-2 mb-4">${segBtn("Yes", "check", t("rsvpIn"))}${emailMaybeOn ? segBtn("Maybe", "help", t("rsvpMaybe")) : ""}${segBtn("No", "x", t("rsvpOut"))}</div>
         ${currentUser && myEmail() !== res.email ? `<p class="text-xs text-slate-400 text-center mb-2">${escHtml(t("eaSavedFor", { email: res.email }))}</p>` : ""}
         ${openBtn}
       `, "max-w-sm");
