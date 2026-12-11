@@ -1985,6 +1985,65 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
 }
   </style>
   <!-- STORY-CARD-CSS-V555-END -->
+  <style id="pp-chat-attendance">
+/* Chat and attendance. Layout only: colours come from the shared utility classes, so every theme and skin applies. */
+.attend-chip { min-width: 20px; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.attend-note { overflow-wrap: anywhere; }
+.feature-choice { min-width: 0; }
+body #mob-nav-chat { position: relative; }
+body #mob-nav-chat > .chat-dock-dot { position: absolute; z-index: 2; top: 5px; left: calc(50% + 7px); width: 11px; height: 11px; padding: 0; border-radius: 999px; background: #f43f5e; border: 2px solid #0b130f; }
+body.light-mode #mob-nav-chat > .chat-dock-dot { border-color: #ffffff; }
+body #mob-nav-chat > .chat-dock-dot[hidden] { display: none; }
+.chat-view { max-width: 720px; min-width: 0; margin: 0 auto; }
+.chat-view--room { margin-bottom: var(--pp-chat-gap, 0px); }
+.chat-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.chat-rooms { display: flex; flex: 1 1 auto; gap: 6px; min-width: 0; padding-bottom: 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.chat-rooms::-webkit-scrollbar { display: none; }
+.chat-room { position: relative; display: flex; flex: 0 0 auto; flex-direction: column; justify-content: center; max-width: 200px; min-height: 44px; padding: 5px 14px; border-radius: 14px; line-height: 1.2; text-align: left; }
+.chat-room > b, .chat-room > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-room > b { font-size: 14px; }
+.chat-room > span { font-size: 11px; opacity: .85; }
+.chat-room--new { padding-right: 24px; }
+.chat-room > .chat-dot { position: absolute; top: 6px; right: 8px; width: 9px; height: 9px; border-radius: 999px; }
+.chat-rule { margin: 0 2px 6px; line-height: 1.4; overflow-wrap: anywhere; }
+.chat-status { margin: 0 2px 6px; line-height: 1.4; }
+.chat-status:empty { display: none; }
+.chat-thread { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 96px; padding: 4px 0 10px; }
+.chat-day { align-self: center; margin: 6px 0 2px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.chat-msg { display: flex; flex-direction: row-reverse; align-items: flex-end; justify-content: flex-end; gap: 2px; min-width: 0; }
+.chat-msg--mine { flex-direction: row; }
+.chat-bubble { min-width: 0; max-width: min(82%, 520px); padding: 7px 11px 8px; border-radius: 16px; }
+.chat-who { display: flex; align-items: baseline; gap: 6px; font-size: 12px; line-height: 1.3; }
+.chat-who > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-time { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.chat-text { font-size: 15px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-text--gone { font-style: italic; opacity: .7; }
+.chat-at { font-weight: 700; }
+.chat-link { text-decoration: underline; }
+.chat-msg--me .chat-bubble { box-shadow: inset 3px 0 0 #f59e0b; }
+.chat-msg--pending .chat-bubble { opacity: .6; }
+.chat-msg--failed .chat-bubble { box-shadow: inset 3px 0 0 #f43f5e; }
+.chat-more { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 40px; border-radius: 999px; opacity: .6; }
+.chat-fail { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+.chat-retry { text-align: left; text-decoration: underline; }
+.chat-drop { display: inline-flex; align-items: center; justify-content: center; width: 40px; }
+.chat-note { padding: 28px 12px; font-size: 14px; text-align: center; }
+.chat-earlier { align-self: center; padding: 0 16px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.chat-new { position: sticky; z-index: 19; bottom: calc(var(--pp-chat-dock, 0px) + 84px); display: block; margin: 0 auto 6px; padding: 0 16px; border-radius: 999px; font-size: 13px; }
+.chat-new[hidden] { display: none; }
+.chat-suggest { display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; padding: 6px; border-radius: 16px; }
+.chat-suggest[hidden] { display: none; }
+.chat-pick { display: flex; align-items: center; gap: 8px; width: 100%; padding: 0 10px; border-radius: 12px; font-size: 15px; text-align: left; }
+.chat-pick > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-compose { position: sticky; z-index: 20; bottom: calc(var(--pp-chat-dock, 0px) + 6px); display: flex; align-items: flex-end; gap: 8px; padding: 8px; border-radius: 20px; }
+.chat-compose:focus-within { position: static; }
+.chat-input { flex: 1 1 auto; min-width: 0; min-height: 44px; max-height: 132px; padding: 10px 12px; border-radius: 14px; font-size: 16px; line-height: 1.35; resize: none; }
+.chat-send { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 48px; min-height: 44px; border-radius: 14px; }
+.chat-count { margin: 0 8px 4px; font-size: 12px; text-align: right; }
+.chat-count:empty { display: none; }
+.chat-notice { max-width: 560px; margin: 0 auto; }
+.chat-notice li { display: flex; gap: 10px; align-items: flex-start; }
+  </style>
 </head>
 <body class="light-mode min-h-screen pb-28">
   <script>
@@ -2071,6 +2130,9 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       </button>
       <button type="button" onclick="navigateTab('players')" id="mob-nav-players" class="hidden dock-btn tap-lg" hidden>
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/></svg><span id="mob-lbl-players"></span>
+      </button>
+      <button type="button" onclick="navigateTab('chat')" id="mob-nav-chat" class="hidden dock-btn tap-lg" hidden>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v11H9.5L4.5 20.5v-15z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg><span id="mob-lbl-chat"></span><span id="mob-chat-dot" class="chat-dock-dot" hidden></span>
       </button>
       <button type="button" onclick="navigateTab('settings')" id="mob-nav-settings" class="dock-btn tap-lg">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span id="mob-lbl-settings"></span>
@@ -2974,6 +3036,140 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       seriesHelp: "Crea un partido cada día elegido entre la fecha de inicio y la final. Los jugadores ven cada partido con una semana de anticipación y las respuestas se abren según Funciones → Respuestas.",
       hi_series: "Una serie semanal crea un partido cada día elegido. Los jugadores ven cada partido con una semana de anticipación; las respuestas se abren según Funciones → Respuestas. Los cambios se aplican desde la fecha que elijas; detenerla quita los partidos desde esa fecha y avisa a quienes respondieron."
     });
+    // 5.7.0: past matches, attendance, faster refresh.
+    Object.assign(I18N.en, {
+      toolWhoPlayedSub: "The list for this match",
+      whoPlayedHidden: "Only the players who were in this match, and the admins, can see who played.",
+      attendanceTitle: "Attendance",
+      attendanceHint: "Matches each player was in, by month and all-time",
+      attCountMonth: "Matches attended this month: {n}", attCountAll: "Matches attended, all-time: {n}",
+      attPctMonth: "Attendance this month: {p}% ({a} of {b})", attPctAll: "Attendance, all-time: {p}% ({a} of {b})",
+      attNone: "No matches to count yet",
+      attLegendCountMonth: "The number beside a name is the matches that player attended this month.",
+      attLegendCountAll: "The number beside a name is the matches that player has attended in total.",
+      attLegendPctMonth: "The percentage beside a name is that player’s attendance this month.",
+      attLegendPctAll: "The percentage beside a name is that player’s attendance overall.",
+      attNotPrivate: "Everyone in the league can see it.", attAdminsOnly: "Only admins can see it.",
+      attMine: "Your attendance: {month} this month · {all} all-time",
+      attAllTime: "All-time", attOf: "{a} of {b}", attMatchesN: "Matches that went ahead: {n}",
+      attTableEmpty: "No match has gone ahead yet.",
+      attTableNote: "A match counts once it has kicked off with enough players. A player attended if they answered In and were not marked a no-show, or were marked present. Matches from before a player joined are left out.",
+      grpAttendance: "Attendance beside names",
+      f_participationVisible: "Who can see attendance", fd_participationVisible: "The figure shown beside each player’s name.",
+      fi_participationVisible: "Everyone: every player sees the figure beside each name. Admins only: just the admins do. Attendance is never hidden from admins. A match counts once it has kicked off with enough players; a player attended if they answered In and were not marked a no-show, or were marked present.",
+      participationVisible_everyone: "Everyone", participationVisible_admins: "Admins only",
+      f_participationPeriod: "Period", fd_participationPeriod: "This month only, or every match on record.",
+      fi_participationPeriod: "This month starts again from zero on the first of each month. All-time counts every match the league has on record. The full table under Games → Manage games always has both.",
+      participationPeriod_month: "This month", participationPeriod_all: "All-time",
+      f_participationShow: "Show as", fd_participationShow: "The number of matches attended, or a percentage.",
+      fi_participationShow: "Number: how many matches the player attended. Percentage: matches attended out of the matches that went ahead since the player joined.",
+      participationShow_count: "Number", participationShow_percent: "Percentage"
+    });
+    Object.assign(I18N.es, {
+      toolWhoPlayedSub: "La lista de este partido",
+      whoPlayedHidden: "Solo quienes jugaron este partido, y los admins, pueden ver quiénes jugaron.",
+      attendanceTitle: "Asistencia",
+      attendanceHint: "Partidos que jugó cada quien, por mes y en total",
+      attCountMonth: "Partidos jugados este mes: {n}", attCountAll: "Partidos jugados en total: {n}",
+      attPctMonth: "Asistencia este mes: {p}% ({a} de {b})", attPctAll: "Asistencia en total: {p}% ({a} de {b})",
+      attNone: "Aún no hay partidos que contar",
+      attLegendCountMonth: "El número junto a un nombre son los partidos que esa persona jugó este mes.",
+      attLegendCountAll: "El número junto a un nombre son los partidos que esa persona ha jugado en total.",
+      attLegendPctMonth: "El porcentaje junto a un nombre es la asistencia de esa persona este mes.",
+      attLegendPctAll: "El porcentaje junto a un nombre es la asistencia de esa persona en total.",
+      attNotPrivate: "Todos en la liga pueden verlo.", attAdminsOnly: "Solo los admins pueden verlo.",
+      attMine: "Tu asistencia: {month} este mes · {all} en total",
+      attAllTime: "Total", attOf: "{a} de {b}", attMatchesN: "Partidos que se jugaron: {n}",
+      attTableEmpty: "Todavía no se ha jugado ningún partido.",
+      attTableNote: "Un partido cuenta cuando empieza con suficientes jugadores. Alguien asistió si respondió Voy y no se le marcó ausente, o si se le marcó presente. No cuentan los partidos anteriores a la llegada de cada jugador.",
+      grpAttendance: "Asistencia junto a los nombres",
+      f_participationVisible: "Quién ve la asistencia", fd_participationVisible: "El dato que aparece junto al nombre de cada jugador.",
+      fi_participationVisible: "Todos: cada jugador ve el dato junto a cada nombre. Solo admins: únicamente los admins. La asistencia nunca se oculta a los admins. Un partido cuenta cuando empieza con suficientes jugadores; alguien asistió si respondió Voy y no se le marcó ausente, o si se le marcó presente.",
+      participationVisible_everyone: "Todos", participationVisible_admins: "Solo admins",
+      f_participationPeriod: "Periodo", fd_participationPeriod: "Solo este mes o todos los partidos registrados.",
+      fi_participationPeriod: "«Este mes» empieza de cero el día primero de cada mes. «Total» cuenta todos los partidos que la liga tiene registrados. La tabla completa en Partidos → Administrar partidos siempre tiene ambos.",
+      participationPeriod_month: "Este mes", participationPeriod_all: "Total",
+      f_participationShow: "Mostrar como", fd_participationShow: "El número de partidos jugados o un porcentaje.",
+      fi_participationShow: "Número: cuántos partidos jugó. Porcentaje: partidos jugados entre los que se jugaron desde que llegó a la liga.",
+      participationShow_count: "Número", participationShow_percent: "Porcentaje"
+    });
+    // 5.7.0: chat, and the server's time in System status.
+    Object.assign(I18N.en, {
+      navChat: "Chat", chatGeneral: "General", chatMatchRoom: "Match", chatRoomsLbl: "Chat rooms",
+      chatNoticeTitle: "Before you use chat",
+      chatNotice1: "Chat is not private. Every player in the league can read the General room, and the admins can read every room.",
+      chatNotice2: "A match’s room is open to every player in the league on match day until kickoff. After kickoff it is for the players who were in that match, its captain and the admins.",
+      chatNotice3: "Your name is shown with everything you write. Be respectful: admins can remove messages and suspend accounts.",
+      chatNotice4: "General messages are deleted after a month. A match’s room is deleted 7 days after the match.",
+      chatNoticeFoot: "You can’t read or write in chat until you agree.", chatAgreeBtn: "I agree",
+      chatRuleGeneral: "Not private: every player in the league can read this room. Messages are deleted after a month.",
+      chatRuleMatchOpen: "Not private: until kickoff, every player in the league can read and write here. After kickoff it is for the players in this match, its captain and the admins. Deleted 7 days after the match.",
+      chatRuleMatchPlayed: "Not private: the players who were in this match, its captain and the admins can read this room. Deleted 7 days after the match.",
+      chatNoRoom: "No chat room is open right now. A match’s room opens on the day of the match.",
+      chatLoading: "Loading messages…", chatEmpty: "No messages yet. Say hello.",
+      chatClosed: "This room is closed for you now. After kickoff a match’s room is for the players who were in the match.",
+      chatEarlier: "Earlier messages", chatToday: "Today", chatYesterday: "Yesterday", chatRemoved: "Message removed",
+      chatWrite: "Write a message", chatSendBtn: "Send",
+      chatOffline: "Can’t reach chat. Trying again…", chatOffNow: "Chat has been switched off by an admin.",
+      chatSignInAgain: "Chat can’t confirm your sign-in. Sign out and sign in again to use it.",
+      chatLeft: "{n} characters left", chatTooLong: "A message can be up to {n} characters.",
+      chatNotSent: "Not sent. Tap to try again.", chatDiscardLbl: "Discard this message",
+      chatRemoveLbl: "Remove message", chatRemoveTitle: "Remove this message?", chatRemoveBody: "It disappears for everyone in the room.", chatRemoveOk: "Remove",
+      chatNewBtn: "New messages", chatNewMsgs: "new messages", chatSuggestLbl: "Players to mention", chatEveryoneSub: "Notify everyone in this room",
+      chatAlertsBtn: "Chat notifications", chatAlertsTitle: "Chat notifications", chatAlertsSub: "Chat sends push notifications only, never email.",
+      chatAlertsGeneral: "General room", chatAlertsMatch: "Match-day rooms",
+      chatPref_all: "All messages", chatPref_mention: "Mentions only", chatPref_off: "Off",
+      chatAlertsNote: "With All messages you get at most one notification every 5 minutes per room. A mention (@ and your name) always reaches you unless you choose Off.",
+      chatAlertsEmailOnly: "Your notifications are set to email only, so chat can’t notify you. You can change that in your profile.",
+      chatAlertsNoPush: "Push notifications aren’t set up for this league yet, so chat can’t notify anyone.",
+      chatAlertsSaved: "Saved", chatMatchBtn: "Match chat",
+      grpChat: "Chat",
+      f_featChatGeneral: "General room", fd_featChatGeneral: "One chat room for the whole league.",
+      fi_featChatGeneral: "A room every player can read and write in. Chat is not private: every player can read it, and admins can remove messages. Each player accepts a short notice before using chat. Messages are deleted after a month. Chat sends push notifications only, never email: players are notified when they are mentioned, or for all messages if they choose that (at most one notification every 5 minutes per room). Switching this off hides the room. Its messages are kept and come back if you switch it on again, until they are a month old.",
+      f_featChatMatch: "Match-day rooms", fd_featChatMatch: "A chat room for each match, on match day.",
+      fi_featChatMatch: "Each match gets its own room on the day of the match. Until kickoff every player in the league can read and write there. After kickoff it is for the players who were in the match, its captain and the admins. The room is deleted 7 days after the match. Switching this off hides the rooms. Their messages are kept until then and come back if you switch it on again.",
+      serverTimeLbl: "Server time, last request", serverTimeValue: "{n} ms",
+      f_fastReads: "Faster refresh", fd_fastReads: "Opening the app reads a saved copy of the Sheet.",
+      fi_fastReads: "When on, opening or refreshing the app reads a saved copy of the league instead of the whole Sheet, which is quicker. Anything saved in the app, and any cell edited by hand in the Sheet, shows on the next refresh. Other changes to the Sheet (rows deleted, moved or sorted by hand, a script, an import, a restored version) can take up to 15 minutes to show. Switch this off if the app ever shows old information: refreshes then read the Sheet every time."
+    });
+    Object.assign(I18N.es, {
+      navChat: "Chat", chatGeneral: "General", chatMatchRoom: "Partido", chatRoomsLbl: "Salas de chat",
+      chatNoticeTitle: "Antes de usar el chat",
+      chatNotice1: "El chat no es privado. Todos los jugadores de la liga pueden leer la sala General, y los admins pueden leer todas las salas.",
+      chatNotice2: "La sala de un partido está abierta a todos los jugadores de la liga el día del partido, hasta que empieza. Después es para quienes jugaron ese partido, su capitán y los admins.",
+      chatNotice3: "Tu nombre aparece en todo lo que escribes. Sé respetuoso: los admins pueden quitar mensajes y suspender cuentas.",
+      chatNotice4: "Los mensajes de General se borran después de un mes. La sala de un partido se borra 7 días después del partido.",
+      chatNoticeFoot: "No puedes leer ni escribir en el chat hasta aceptar.", chatAgreeBtn: "Acepto",
+      chatRuleGeneral: "No es privado: todos los jugadores de la liga pueden leer esta sala. Los mensajes se borran después de un mes.",
+      chatRuleMatchOpen: "No es privado: hasta que empieza el partido, todos los jugadores de la liga pueden leer y escribir aquí. Después es para quienes juegan este partido, su capitán y los admins. Se borra 7 días después del partido.",
+      chatRuleMatchPlayed: "No es privado: quienes jugaron este partido, su capitán y los admins pueden leer esta sala. Se borra 7 días después del partido.",
+      chatNoRoom: "No hay ninguna sala de chat abierta ahora. La sala de un partido se abre el día del partido.",
+      chatLoading: "Cargando mensajes…", chatEmpty: "Todavía no hay mensajes. Saluda.",
+      chatClosed: "Esta sala ya está cerrada para ti. Después del inicio, la sala de un partido es para quienes lo jugaron.",
+      chatEarlier: "Mensajes anteriores", chatToday: "Hoy", chatYesterday: "Ayer", chatRemoved: "Mensaje eliminado",
+      chatWrite: "Escribe un mensaje", chatSendBtn: "Enviar",
+      chatOffline: "No se puede conectar con el chat. Reintentando…", chatOffNow: "Un admin desactivó el chat.",
+      chatSignInAgain: "El chat no pudo confirmar tu sesión. Cierra sesión y vuelve a entrar para usarlo.",
+      chatLeft: "Quedan {n} caracteres", chatTooLong: "Un mensaje puede tener hasta {n} caracteres.",
+      chatNotSent: "No se envió. Toca para intentar de nuevo.", chatDiscardLbl: "Descartar este mensaje",
+      chatRemoveLbl: "Eliminar mensaje", chatRemoveTitle: "¿Eliminar este mensaje?", chatRemoveBody: "Desaparece para todos en la sala.", chatRemoveOk: "Eliminar",
+      chatNewBtn: "Mensajes nuevos", chatNewMsgs: "mensajes nuevos", chatSuggestLbl: "Jugadores para mencionar", chatEveryoneSub: "Avisar a todos en esta sala",
+      chatAlertsBtn: "Notificaciones del chat", chatAlertsTitle: "Notificaciones del chat", chatAlertsSub: "El chat solo envía notificaciones push, nunca correos.",
+      chatAlertsGeneral: "Sala General", chatAlertsMatch: "Salas de partido",
+      chatPref_all: "Todos los mensajes", chatPref_mention: "Solo menciones", chatPref_off: "Nada",
+      chatAlertsNote: "Con «Todos los mensajes» recibes como máximo una notificación cada 5 minutos por sala. Una mención (@ y tu nombre) siempre te llega, salvo que elijas «Nada».",
+      chatAlertsEmailOnly: "Tus notificaciones están solo por correo, así que el chat no puede avisarte. Puedes cambiarlo en tu perfil.",
+      chatAlertsNoPush: "Esta liga todavía no tiene notificaciones push, así que el chat no puede avisar a nadie.",
+      chatAlertsSaved: "Guardado", chatMatchBtn: "Chat del partido",
+      grpChat: "Chat",
+      f_featChatGeneral: "Sala General", fd_featChatGeneral: "Una sala de chat para toda la liga.",
+      fi_featChatGeneral: "Una sala donde todos los jugadores pueden leer y escribir. El chat no es privado: todos los jugadores pueden leerlo y los admins pueden quitar mensajes. Cada jugador acepta un aviso breve antes de usar el chat. Los mensajes se borran después de un mes. El chat solo envía notificaciones push, nunca correos: se avisa a un jugador cuando lo mencionan, o por todos los mensajes si así lo elige (como máximo una notificación cada 5 minutos por sala). Al desactivarla, la sala se oculta. Sus mensajes se conservan y vuelven si la activas de nuevo, hasta que cumplen un mes.",
+      f_featChatMatch: "Salas de partido", fd_featChatMatch: "Una sala de chat por partido, el día del partido.",
+      fi_featChatMatch: "Cada partido tiene su propia sala el día del partido. Hasta que empieza, todos los jugadores de la liga pueden leer y escribir ahí. Después es para quienes jugaron el partido, su capitán y los admins. La sala se borra 7 días después del partido. Al desactivarlas, las salas se ocultan. Sus mensajes se conservan hasta entonces y vuelven si las activas de nuevo.",
+      serverTimeLbl: "Tiempo del servidor, última solicitud", serverTimeValue: "{n} ms",
+      f_fastReads: "Actualización rápida", fd_fastReads: "Al abrir la app se lee una copia guardada de la hoja.",
+      fi_fastReads: "Si está activada, al abrir o actualizar la app se lee una copia guardada de la liga en lugar de toda la hoja, y es más rápido. Lo que se guarda en la app, y cualquier celda editada a mano en la hoja, aparece en la siguiente actualización. Otros cambios en la hoja (filas borradas, movidas u ordenadas a mano, un script, una importación, una versión restaurada) pueden tardar hasta 15 minutos. Desactívala si la app llega a mostrar información vieja: entonces cada actualización lee la hoja."
+    });
     function t(key, params) {
       const dict = I18N[currentLang] || I18N.en;
       let s = dict[key] !== undefined ? dict[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key);
@@ -2988,7 +3184,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
     const SITE_URL = "https://pitchpulseleague.github.io/soccer/";
     const SYSTEM_ADMIN_EMAIL = "pitchpulseleague@gmail.com";
     const PROTECTED_ADMINS = ["pitchpulseleague@gmail.com", "ralph@me.com"];
-    const APP_VERSION = "5.6.0";
+    const APP_VERSION = "5.7.0";
 
     const ASSET_VERSION = "5.0";
     const ICON_192_FILE = "pitch-pulse-01-classic-stitched-192.png?v=" + ASSET_VERSION;
@@ -3155,6 +3351,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
 
     let isSyncInFlight = false;
     let lastMutationDoneAt = 0;
+    let lastServerMs = null;   // how long the server worked on the last league request (System status)
     let lastSyncAttemptAtMs = 0;
     const inFlight = {};
     let pendingInvite = null;
@@ -3166,7 +3363,9 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
         rsvpOpens: "matchday", featMaybe: false,
         featTeams: false, featScores: false, featMotm: false, featAttendance: false, featLateDrops: false, trackBall: false, trackPinnies: false, trackGK: false,
         featArrival: false, featCaptains: false, featAnnouncements: true, featWeather: true, featCalendar: true, featStoryCards: false, featRules: true,
-        msgDayBefore: true, msgMatchDay: true, msgGameOn: true, msgConfirm: false, msgMaybeMorning: true, msgTwoHour: false, msgOneHour: true },
+        msgDayBefore: true, msgMatchDay: true, msgGameOn: true, msgConfirm: false, msgMaybeMorning: true, msgTwoHour: false, msgOneHour: true,
+        participationVisible: "everyone", participationPeriod: "month", participationShow: "count",
+        featChatGeneral: true, featChatMatch: true, fastReads: true },
       requirePinnies: false, howWePlayRules: "", oneSignalAppId: "", pushConfigured: false,
       rivalryStats: { whiteWins: 0, darkWins: 0, draws: 0, whiteGoals: 0, darkGoals: 0, totalMatchesScored: 0 },
       games: [], locations: [], profiles: {}, invites: [], recurring: []
@@ -3398,6 +3597,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
           return {success:false,uncertain:uncertainWrite,error:!uncertainWrite ? t("errDeploy") : t("saveUncertain")};
         }
         parsed._clientAuthEpoch = requestEpoch;
+        if (Number.isFinite(Number(parsed.serverMs)) && parsed.serverMs !== null) lastServerMs = Math.round(Number(parsed.serverMs));
         if (!isRead) lastMutationDoneAt = Date.now();
         if (parsed.success === false && parsed.authError && !isRead && !opts.noAuth) { logout(true); showToast(parsed.error || t("errSession"),true); }
         return parsed;
@@ -3510,7 +3710,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
 
     document.addEventListener("visibilitychange", function() {
       updateFinalHourCard();
-      if (document.visibilityState === "visible" && currentUser) syncFromBackend(false);
+      if (document.visibilityState === "visible" && currentUser) { syncFromBackend(false); chatEnsurePolling(); }
     });
     setInterval(function() {
       if (document.visibilityState !== "visible" || !currentUser) return;
@@ -3518,6 +3718,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       const closed = closedAnswerWindows();
       if (closed !== closedAnswerKey && !editingSurfaceBusy()) { closedAnswerKey = closed; renderCurrentTab(); }
       if (automaticSyncDue()) syncFromBackend(false);
+      chatPeek();
     }, 60000);
 
     // =========================================================================
@@ -4477,7 +4678,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       const before = activeTab;
       switchTab(tab);
       if (currentUser && activeTab !== before) {
-        const order = ["upcoming", "players", "settings"];
+        const order = ["upcoming", "players", "chat", "settings"];
         animateNavigationSurface(byId("view-container"), "navigation", order.indexOf(activeTab === "history" ? "upcoming" : activeTab) - order.indexOf(before === "history" ? "upcoming" : before));
         const button = byId("mob-nav-" + (activeTab === "history" ? "upcoming" : activeTab));
         if (button) presentationMotion.selection(button.querySelector(".ic"));
@@ -4673,7 +4874,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
     }
 
     // Three primary destinations. Setup panels reuse the existing league forms.
-    const SETUP_KEYS = ["games", "series", "pastgames", "invites", "fields", "features", "league"];
+    const SETUP_KEYS = ["games", "series", "pastgames", "attendance", "invites", "fields", "features", "league"];
     const setupUiAccounts = new Map();
     let setupUiEpoch = authEpoch;
     function setupUiState() {
@@ -4763,24 +4964,28 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
         playerFilter = "";
         if (activeTab === "players") activeTab = "upcoming";
       }
-      if (["upcoming", "history", "players", "settings"].indexOf(activeTab) === -1) activeTab = "upcoming";
+      if (["upcoming", "history", "players", "settings", "chat"].indexOf(activeTab) === -1) activeTab = "upcoming";
+      if (activeTab === "chat" && !chatOn()) activeTab = "upcoming";
       if (activeTab === "history" && !standingsOn()) activeTab = "upcoming";
+      if (activeTab !== "chat") chatStopPolling();
     }
     function switchErgonomicTab(tab) {
       if (!currentUser) { renderLockedGateView(); return; }
       if (tab === "admin") { openSetupSection(adminSection); return; }
       activeTab = tab === "profile" ? "settings" : tab;
+      if (activeTab === "chat") chatHalted = false;
       guardErgonomicRoute();
       triggerHaptic();
       updateViewTitle();
       highlightDock();
       renderCurrentTab();
       window.scrollTo(0, 0);
+      if (activeTab === "chat") chatScrollToEnd();
     }
     function updateErgonomicViewTitle() {
       const title = byId("mobile-active-view-title");
-      if (title) title.textContent = t(activeTab === "settings" ? "navSettings" : activeTab === "players" ? "navPlayers" : activeTab === "history" ? "standingsTitle" : "navGames");
-      [["mob-lbl-upcoming", "navGames"], ["mob-lbl-players", "navPlayers"], ["mob-lbl-settings", "navSettings"]].forEach(function(pair) {
+      if (title) title.textContent = t(activeTab === "settings" ? "navSettings" : activeTab === "players" ? "navPlayers" : activeTab === "chat" ? "navChat" : activeTab === "history" ? "standingsTitle" : "navGames");
+      [["mob-lbl-upcoming", "navGames"], ["mob-lbl-players", "navPlayers"], ["mob-lbl-chat", "navChat"], ["mob-lbl-settings", "navSettings"]].forEach(function(pair) {
         const label = byId(pair[0]); if (label) label.textContent = t(pair[1]);
       });
       const dock = byId("mobile-bottom-dock"); if (dock) dock.setAttribute("aria-label", t("mainNavigation"));
@@ -4789,7 +4994,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
     }
     function highlightErgonomicDock() {
       const selected = activeTab === "history" ? "upcoming" : activeTab;
-      ["upcoming", "players", "settings"].forEach(function(tab) {
+      ["upcoming", "players", "chat", "settings"].forEach(function(tab) {
         const button = byId("mob-nav-" + tab); if (!button) return;
         if (tab === selected) button.setAttribute("aria-current", "page"); else button.removeAttribute("aria-current");
       });
@@ -4801,12 +5006,15 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       if (bar) { bar.classList.toggle("hidden", !signedIn); bar.classList.toggle("flex", signedIn); }
       if (dock) dock.style.display = signedIn ? "block" : "none";
       if (people) { people.hidden = !admin; people.classList.toggle("hidden", !admin); }
-      if (grid) grid.className = "grid " + (admin ? "grid-cols-3" : "grid-cols-2") + " gap-1 px-2 pt-1.5 max-w-lg mx-auto";
+      const chat = byId("mob-nav-chat"), chatting = signedIn && chatOn();
+      if (chat) { chat.hidden = !chatting; chat.classList.toggle("hidden", !chatting); }
+      if (grid) grid.className = "grid grid-cols-" + (2 + (admin ? 1 : 0) + (chatting ? 1 : 0)) + " gap-1 px-2 pt-1.5 max-w-lg mx-auto";
       if (desktop) desktop.innerHTML = signedIn
         ? `<button type="button" onclick="navigateTab('settings')" class="hdr-btn">${ic("user")}<span>${escHtml(currentUser.fullName)}</span></button>`
         : `<button type="button" onclick="showLoginModal()" class="tap px-4 rounded-xl text-sm neon-btn">${escHtml(t("loginBtn"))}</button>`;
       updateViewTitle();
       highlightDock();
+      chatDockDot();
     }
     function renderErgonomicCurrentTab() {
       cancelPresentationAnimations(); disconnectRsvpAttention();
@@ -4815,6 +5023,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       renderAuthBar(); hideInfoPop(); destroyCardMaps();
       const y = window.scrollY;
       if (activeTab === "players") renderPlayersView();
+      else if (activeTab === "chat") renderChatView();
       else if (activeTab === "settings") renderSettingsView();
       else if (activeTab === "history") {
         renderHistoryAndDirectoryView();
@@ -4828,11 +5037,664 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       // Refresh the current destination, retaining disclosure state and drafts.
       renderCurrentTab();
     }
+    // =========================================================================
+    // CHAT — the General room and a room per match. The page asks the server what is new.
+    // =========================================================================
+    const CHAT_GENERAL = "general", CHAT_KEEP_DAYS = 7, CHAT_POLL_MS = 4000, CHAT_TEXT_MAX = 600;
+    const CHAT_ROOMS_PER_REQUEST = 16;   // the server answers for this many rooms in one request
+    let chatRoom = CHAT_GENERAL;        // the room on screen
+    let chatDrawnRoom = "";             // the room whose screen is drawn (see chatPaint)
+    let chatEpoch = -1, chatStore = {}, chatDrafts = {};   // what this sign-in has loaded and is typing, by room
+    let chatBusy = null, chatAgain = false, chatPollTimer = 0, chatIdle = true, chatHalted = false;
+    let chatFails = 0, chatNewsAt = 0;   // these set the pace of the rounds
+    let chatOptions = [];                // the names offered for a mention
+    let chatShown = { thread: "", rooms: "" };   // what is drawn, so a round with nothing new redraws nothing
+    let chatSeenFor = "", chatSeenMap = null;
+    let pendingChatLink = "";
+    function chatFlags() { const c = appData.chat || {}; return { general: !!c.general, match: !!c.match, agreed: !!c.agreed }; }
+    function chatOn() { const c = chatFlags(); return !!currentUser && (c.general || c.match); }
+    function chatState(room) {
+      if (chatEpoch !== authEpoch) { chatEpoch = authEpoch; chatStore = {}; chatDrafts = {}; chatFails = 0; chatHalted = false; }   // nothing carries over to another account
+      return chatStore[room] || (chatStore[room] = { list: [], out: [], last: 0, head: 0, rev: 0, canPost: true, mod: false, more: false, denied: false, loaded: false });
+    }
+    // The rooms this player can open now. The server decides for real; this is the same rule, for the list.
+    function chatRoomList() {
+      const c = chatFlags(), rooms = c.general ? [CHAT_GENERAL] : [];
+      if (!c.match || !currentUser) return rooms;
+      const today = getTodayIso(), me = myEmail();
+      (appData.games || []).filter(function(g) {
+        if (g.Date > today || today > addDaysIso(g.Date, CHAT_KEEP_DAYS)) return false;
+        return !hasKickedOff(g) || currentUser.isAdmin || (gf(g, "captains") && g.captainEmail === me) ||
+          (g.roster || []).some(function(r) { return r.email === me && isRecordedParticipant(r); });
+      }).sort(function(a, b) { return a.Date === b.Date ? gameStartDate(a) - gameStartDate(b) : (a.Date < b.Date ? 1 : -1); })
+        .forEach(function(g) { rooms.push("g:" + g.GameID); });
+      return rooms;
+    }
+    function chatRoomGame(room) { return room === CHAT_GENERAL ? null : findGame(String(room).slice(2)); }
+    function chatRoomTitle(room) {
+      const g = chatRoomGame(room);
+      if (room === CHAT_GENERAL) return { top: t("chatGeneral"), sub: "" };
+      return g ? { top: g.Date === getTodayIso() ? whenLabel(g) : fmtDate(g.Date), sub: g.Title } : { top: t("chatMatchRoom"), sub: "" };
+    }
+    function chatRuleText(room) {
+      const g = chatRoomGame(room);
+      return t(room === CHAT_GENERAL ? "chatRuleGeneral" : (g && hasKickedOff(g) ? "chatRuleMatchPlayed" : "chatRuleMatchOpen"));
+    }
+
+    // ---- what is unread: remembered on this device, per account ---------------------------------
+    function chatSeen() {
+      if (!chatSeenMap || chatSeenFor !== myEmail()) {
+        chatSeenFor = myEmail();
+        try { chatSeenMap = JSON.parse(lsGet("pp_chat_seen_v1:" + chatSeenFor, "{}")) || {}; } catch (e) { chatSeenMap = {}; }
+      }
+      return chatSeenMap;
+    }
+    // The newest message number known for a room: from a chat round, or from the ordinary league refresh.
+    function chatHeadOf(room) {
+      const heads = (appData.chat && appData.chat.heads) || {};
+      return Math.max(Number(chatState(room).head) || 0, Number(String(heads[room] || "").split(":")[0]) || 0);
+    }
+    function chatHasUnread(room) { return chatHeadOf(room) > (Number(chatSeen()[room]) || 0); }
+    function chatMarkSeen(room) {
+      const head = chatHeadOf(room), seen = chatSeen();
+      if (!room || !(head > (Number(seen[room]) || 0))) return;
+      seen[room] = head;
+      const rooms = chatRoomList();
+      Object.keys(seen).forEach(function(r) { if (r !== CHAT_GENERAL && rooms.indexOf(r) === -1) delete seen[r]; });   // rooms that are gone
+      lsSet("pp_chat_seen_v1:" + chatSeenFor, JSON.stringify(seen));
+    }
+    function chatDockDot() {
+      const dot = byId("mob-chat-dot"); if (!dot) return;
+      const on = chatOn() && chatFlags().agreed && chatRoomList().some(chatHasUnread);
+      dot.hidden = !on; dot.classList.toggle("hidden", !on);
+    }
+
+    // ---- the screen ---------------------------------------------------------------------------
+    function chatRoomsHtml(rooms) {
+      return rooms.map(function(room) {
+        const title = chatRoomTitle(room), on = room === chatRoom, fresh = !on && chatHasUnread(room);
+        const label = title.top + (title.sub ? ", " + title.sub : "") + (fresh ? ", " + t("chatNewMsgs") : "");
+        return `<button type="button" role="tab" aria-selected="${on}" aria-label="${escHtml(label)}" onclick="openChatRoom('${escJsArg(room)}')" class="chat-room border ${fresh ? "chat-room--new " : ""}${on ? "bg-emerald-950 text-[#00f59b] border-[#00f59b]/60" : "seg-off"}"><b>${escHtml(title.top)}</b>${title.sub ? `<span>${escHtml(title.sub)}</span>` : ""}${fresh ? `<i class="chat-dot bg-rose-500" aria-hidden="true"></i>` : ""}</button>`;
+      }).join("");
+    }
+    function chatNoticeHtml() {
+      return `<div id="chat-view" class="chat-view chat-notice glass-card rounded-3xl p-4">
+        <h3 class="text-xl font-extrabold text-white mb-3">${escHtml(t("chatNoticeTitle"))}</h3>
+        <ul class="space-y-2.5 text-sm text-slate-200 leading-relaxed">${["chatNotice1", "chatNotice2", "chatNotice3", "chatNotice4"].map(function(key, i) {
+          return `<li><span class="shrink-0 text-[#00f59b]">${ic(["lock", "calendar", "user", "clock"][i], "w-5 h-5")}</span><span class="min-w-0">${i === 0 ? `<b class="text-white">${escHtml(t(key))}</b>` : escHtml(t(key))}</span></li>`;
+        }).join("")}</ul>
+        <button type="button" id="chat-agree" onclick="acceptChatNotice()" class="tap-lg w-full mt-4 rounded-2xl neon-btn text-base">${escHtml(t("chatAgreeBtn"))}</button>
+        <p class="text-xs text-slate-400 mt-2 text-center">${escHtml(t("chatNoticeFoot"))}</p>
+      </div>`;
+    }
+    async function acceptChatNotice() {
+      const res = await mutate("chat-agree", { action: "chatAgree" }, { button: "chat-agree", closeSheet: false });
+      if (res && res.success) await chatSettled();
+    }
+    function chatDayLabel(iso) {
+      const today = getTodayIso();
+      return iso === today ? t("chatToday") : iso === addDaysIso(today, -1) ? t("chatYesterday") : fmtDate(iso);
+    }
+    // A message's words as safe markup: every piece is escaped; real mentions and web addresses are marked.
+    function chatTextHtml(m) {
+      const text = String(m.x || ""), lower = text.toLowerCase(), marks = [];
+      (m.m || []).forEach(function(p) {
+        const needle = "@" + String(p.n || "").toLowerCase();
+        if (needle.length < 2) return;
+        for (let i = lower.indexOf(needle); i !== -1; i = lower.indexOf(needle, i + needle.length)) marks.push({ from: i, to: i + needle.length, at: true });
+      });
+      if (m.all) {
+        const everyone = /(^|[^A-Za-z0-9_@.])(@(?:everyone|todos))(?![A-Za-z0-9_.])/gi;
+        for (let hit = everyone.exec(text); hit; hit = everyone.exec(text)) marks.push({ from: hit.index + hit[1].length, to: hit.index + hit[0].length, at: true });
+      }
+      const address = /https?:\/\/[^\s<>"'`]+/gi;
+      for (let hit = address.exec(text); hit; hit = address.exec(text)) {
+        const url = hit[0].replace(/[.,!?;:)\]]+$/, "");
+        if (url.length > 10) marks.push({ from: hit.index, to: hit.index + url.length });
+      }
+      marks.sort(function(a, b) { return a.from - b.from || b.to - a.to; });
+      let out = "", pos = 0;
+      marks.forEach(function(k) {
+        if (k.from < pos) return;
+        const piece = escHtml(text.slice(k.from, k.to));
+        out += escHtml(text.slice(pos, k.from)) + (k.at ? `<span class="chat-at text-[#00f59b]">${piece}</span>`
+          : `<a href="${piece}" target="_blank" rel="noopener noreferrer nofollow" class="chat-link text-sky-300">${piece}</a>`);
+        pos = k.to;
+      });
+      return out + escHtml(text.slice(pos));
+    }
+    // A message's day and time of day in league time. Converting them is slow on a phone, so it is done
+    // once per message: again only if the server corrects the time, or the language changes.
+    function chatWhen(m) {
+      if (m.wAt !== m.t) { m.wAt = m.t; m.w = leagueWallClock(m.t); m.wLang = ""; }
+      if (m.wLang !== currentLang) { m.wLang = currentLang; m.wTime = fmtTime(m.w.Time); }
+      return m;
+    }
+    function chatMessageHtml(m, st) {
+      const when = `<time class="chat-time text-slate-400">${escHtml(chatWhen(m).wTime)}</time>`;
+      const sent = Number(m.s) > 0 && !m.pending && !m.failed;
+      const remove = sent && !m.d && (m.mine || st.mod)
+        ? `<button type="button" onclick="confirmRemoveMessage(${Number(m.s)})" class="chat-more tap text-slate-400" aria-label="${escHtml(t("chatRemoveLbl"))}">${ic("trash", "w-4 h-4")}</button>` : "";
+      const failed = m.failed ? `<p class="chat-fail text-xs text-rose-300"><button type="button" onclick="chatRetry('${escJsArg(m.c)}')" class="chat-retry tap font-bold">${escHtml(t("chatNotSent"))}</button><button type="button" onclick="chatDiscard('${escJsArg(m.c)}')" class="chat-drop tap" aria-label="${escHtml(t("chatDiscardLbl"))}">${ic("x", "w-4 h-4")}</button></p>` : "";
+      return `<div class="chat-msg${m.mine ? " chat-msg--mine" : ""}${m.me ? " chat-msg--me" : ""}${m.pending ? " chat-msg--pending" : ""}${m.failed ? " chat-msg--failed" : ""}" data-seq="${Number(m.s) || 0}">${remove}<div class="chat-bubble border ${m.mine ? "bg-emerald-950 border-emerald-800/50" : "bg-[#0b130f] border-emerald-950"}">
+          <p class="chat-who">${m.mine ? "" : `<b class="text-emerald-300">${escHtml(m.n)}</b>`}${when}</p>
+          ${m.d ? `<p class="chat-text chat-text--gone text-slate-400">${escHtml(t("chatRemoved"))}</p>` : `<p class="chat-text text-white">${chatTextHtml(m)}</p>`}${failed}
+        </div></div>`;
+    }
+    function chatThreadHtml(room) {
+      const st = chatState(room), all = st.list.concat(st.out);
+      if (st.denied) return `<p class="chat-note text-slate-400">${escHtml(t("chatClosed"))}</p>`;
+      if (!st.loaded && !all.length) return `<p class="chat-note text-slate-400">${escHtml(t("chatLoading"))}</p>`;
+      if (!all.length) return `<p class="chat-note text-slate-400">${escHtml(t("chatEmpty"))}</p>`;
+      let day = "", html = st.more ? `<button type="button" onclick="chatLoadEarlier()" class="chat-earlier tap seg-off">${escHtml(t("chatEarlier"))}</button>` : "";
+      all.forEach(function(m) {
+        const date = chatWhen(m).w.Date;
+        if (date !== day) { day = date; html += `<p class="chat-day bg-slate-800 text-slate-300">${escHtml(chatDayLabel(day))}</p>`; }
+        html += chatMessageHtml(m, st);
+      });
+      return html;
+    }
+    function renderChatView() {
+      const box = byId("view-container"), shown = chatDrawnRoom;
+      chatDrawnRoom = "";
+      if (!chatFlags().agreed) { chatStopPolling(); box.innerHTML = chatNoticeHtml(); return; }
+      const rooms = chatRoomList();
+      if (rooms.indexOf(chatRoom) === -1) {
+        if (shown && shown === chatRoom && shown !== CHAT_GENERAL && chatFlags().match) showToast(t("chatClosed"));   // kickoff has passed
+        chatRoom = rooms[0] || "";
+      }
+      if (!chatRoom) { chatStopPolling(); box.innerHTML = `<div id="chat-view" class="chat-view"><p class="chat-note glass-card rounded-3xl text-slate-300">${escHtml(t("chatNoRoom"))}</p></div>`; return; }
+      const st = chatState(chatRoom);
+      chatShown = { thread: chatThreadHtml(chatRoom), rooms: chatRoomsHtml(rooms) };
+      box.innerHTML = `<div id="chat-view" class="chat-view chat-view--room">
+        <div class="chat-head"><div id="chat-rooms" class="chat-rooms" role="tablist" aria-label="${escHtml(t("chatRoomsLbl"))}">${chatShown.rooms}</div>
+          <button type="button" onclick="openChatAlerts()" class="tap w-11 shrink-0 rounded-full bg-slate-800 text-slate-300 inline-flex items-center justify-center" aria-label="${escHtml(t("chatAlertsBtn"))}">${ic("bell", "w-5 h-5")}</button></div>
+        <p id="chat-rule" class="chat-rule text-xs text-slate-400">${escHtml(chatRuleText(chatRoom))}</p>
+        <p id="chat-status" class="chat-status text-xs text-amber-300" role="status">${escHtml(chatStatusText())}</p>
+        <div id="chat-thread" class="chat-thread" role="log" aria-live="polite">${chatShown.thread}</div>
+        <div id="chat-suggest" class="chat-suggest glass-card" role="listbox" aria-label="${escHtml(t("chatSuggestLbl"))}" hidden></div>
+        ${st.denied ? "" : `<button type="button" id="chat-new" class="chat-new tap neon-btn" onclick="chatScrollToEnd(); this.hidden = true;" hidden>${escHtml(t("chatNewBtn"))}</button>
+        <p id="chat-count" class="chat-count text-slate-400" aria-live="polite"></p>
+        <form id="chat-compose" class="chat-compose glass-card" onsubmit="chatSendDraft(); return false;">
+          <textarea id="chat-input" class="chat-input bg-[#0b130f] border border-emerald-900 text-white" rows="1" maxlength="${CHAT_TEXT_MAX}" placeholder="${escHtml(t("chatWrite"))}" aria-label="${escHtml(t("chatWrite"))}" oninput="chatInputChanged()" onkeydown="chatKey(event)" onfocus="chatScrollToEnd()">${escHtml(chatDrafts[chatRoom] || "")}</textarea>
+          <button type="submit" id="chat-send" class="chat-send neon-btn" onmousedown="event.preventDefault()" aria-label="${escHtml(t("chatSendBtn"))}">${ic("nav", "w-5 h-5")}</button>
+        </form>`}
+      </div>`;
+      chatDrawnRoom = chatRoom;
+      chatFit();
+      chatMarkSeen(chatRoom); chatDockDot();
+      chatEnsurePolling();
+    }
+    // Fits the chat to the screen: the composer rests just above the bottom bar (or the bottom of the
+    // window when the bar is at the side), whether the conversation is short or long.
+    function chatFit() {
+      const thread = byId("chat-thread");
+      if (!thread) return;
+      let dock = 0, pad = 0;
+      try { const r = byId("mobile-bottom-dock").getBoundingClientRect(); if (r.width >= window.innerWidth - 2) dock = Math.round(r.height); } catch (e) {}
+      try { pad = parseFloat(getComputedStyle(document.body).paddingBottom) || 0; } catch (e) {}
+      try {
+        const root = document.documentElement.style, compose = byId("chat-compose");
+        root.setProperty("--pp-chat-dock", dock + "px");
+        root.setProperty("--pp-chat-gap", Math.min(0, dock + 8 - pad) + "px");     // the page ends just under the composer
+        const below = (compose ? compose.getBoundingClientRect().height : 0) + dock + 24;
+        thread.style.minHeight = Math.max(96, Math.floor(window.innerHeight - (thread.getBoundingClientRect().top + window.scrollY) - below)) + "px";
+      } catch (e) {}
+    }
+    function chatNearEnd() {
+      const height = Number(document.documentElement.scrollHeight) || 0;
+      return !height || window.innerHeight + window.scrollY >= height - 220;
+    }
+    function chatScrollToEnd() { try { window.scrollTo(0, Number(document.documentElement.scrollHeight) || 0); } catch (e) {} }
+    window.addEventListener("resize", function() { if (activeTab === "chat") chatFit(); });
+    // Redraws the messages and the room buttons only; the composer and what is being typed stay untouched.
+    // news: something arrived that the reader has not seen. keepPlace: earlier messages were added above.
+    function chatPaint(news, keepPlace) {
+      chatDockDot();
+      if (activeTab !== "chat") return;
+      const box = byId("chat-thread");
+      if (!box || chatDrawnRoom !== chatRoom) { renderChatView(); return; }
+      const atEnd = chatNearEnd(), before = Number(document.documentElement.scrollHeight) || 0;
+      const thread = chatThreadHtml(chatRoom), rooms = chatRoomsHtml(chatRoomList()), chips = byId("chat-rooms");
+      if (chips && rooms !== chatShown.rooms) { chips.innerHTML = rooms; chatShown.rooms = rooms; }
+      if (thread === chatShown.thread) return;          // nothing new: leave the messages, and any selection in them, alone
+      box.innerHTML = thread; chatShown.thread = thread;
+      const pill = byId("chat-new");
+      if (keepPlace) { try { window.scrollBy(0, (Number(document.documentElement.scrollHeight) || 0) - before); } catch (e) {} }
+      else if (atEnd) { chatScrollToEnd(); if (pill) pill.hidden = true; }
+      else if (news && pill) pill.hidden = false;
+    }
+    function openChatRoom(room) {
+      if (!chatOn()) return Promise.resolve();
+      const changed = room !== chatRoom;
+      chatRoom = room; chatHalted = false; chatNewsAt = Date.now();
+      chatCancelTimer();
+      if (chatBusy && changed) chatAgain = true;
+      if (activeTab !== "chat") switchTab("chat"); else { renderChatView(); chatScrollToEnd(); }
+      return chatSettled();
+    }
+
+    // ---- talking to the server ----------------------------------------------------------------
+    // Chat has its own request: it must not hold up, or be mistaken for, a league save.
+    async function chatPost(payload) {
+      if (!currentUser || !currentUser.pin) return { success: false };
+      const epoch = authEpoch, controller = new AbortController();
+      const timer = setTimeout(function() { controller.abort(); }, 20000);
+      try {
+        const response = await fetch(API_URL, { method: "POST", redirect: "follow", signal: controller.signal, headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(Object.assign({ requesterEmail: currentUser.email, requesterPin: currentUser.pin, lang: currentLang }, payload)) });
+        const parsed = JSON.parse(await response.text());
+        return epoch === authEpoch ? parsed : { success: false, staleAuth: true };
+      } catch (e) { return { success: false, offline: true }; }
+      finally { clearTimeout(timer); }
+    }
+    function chatShouldPoll() { return !!currentUser && activeTab === "chat" && !chatHalted && chatOn() && chatFlags().agreed && !!chatRoom; }
+    function chatCancelTimer() { if (chatPollTimer) { clearTimeout(chatPollTimer); chatPollTimer = 0; } }
+    function chatStopPolling() { chatCancelTimer(); chatAgain = false; chatIdle = true; }
+    function chatSettled() { return chatBusy || Promise.resolve(); }
+    function chatEnsurePolling() {
+      if (!chatShouldPoll()) { chatStopPolling(); return; }
+      if (chatBusy || chatPollTimer) return;
+      if (chatIdle) { chatIdle = false; chatNewsAt = Date.now(); }
+      chatPoll();
+    }
+    // Every few seconds while people are writing; slower once a room has gone quiet or the network is failing.
+    function chatPollDelay() {
+      if (chatFails) return Math.min(30000, CHAT_POLL_MS * Math.pow(2, chatFails));
+      const quiet = Date.now() - chatNewsAt;
+      return quiet > 300000 ? 15000 : quiet > 60000 ? 8000 : CHAT_POLL_MS;
+    }
+    // One round: ask what is new, show it, and book the next round.
+    function chatPoll() {
+      chatCancelTimer();
+      if (chatBusy) { chatAgain = true; return chatBusy; }
+      if (!chatShouldPoll() || document.visibilityState !== "visible") return Promise.resolve();
+      chatBusy = (async function() {
+        try { do { chatAgain = false; await chatSyncOnce(); } while (chatAgain && chatShouldPoll()); }
+        finally { chatBusy = null; }
+        if (chatShouldPoll()) chatPollTimer = setTimeout(chatPoll, chatPollDelay());
+      })();
+      return chatBusy;
+    }
+    // The rooms one request asks about: the one on screen first, then the rest, up to what the server answers for.
+    function chatAskable(open) {
+      const rooms = chatRoomList().filter(function(room) { return room !== open; });
+      return (open ? [open] : []).concat(rooms).slice(0, CHAT_ROOMS_PER_REQUEST);
+    }
+    async function chatSyncOnce() {
+      if (chatRoomList().indexOf(chatRoom) === -1) renderChatView();   // the room on screen has closed: move on
+      const open = chatRoom, asked = {};
+      if (!open) return;
+      const wants = chatAskable(open).map(function(room) {
+        const st = chatState(room);
+        // The room on screen, and rooms already opened, are kept up to date; of the others only the newest number is asked.
+        asked[room] = room === open || st.loaded;
+        return !asked[room] ? { room: room, after: Number.MAX_SAFE_INTEGER } : st.loaded ? { room: room, after: st.last, rev: st.rev } : { room: room, after: 0 };
+      });
+      const res = await chatPost({ action: "chatSync", rooms: wants });
+      if (res && res.staleAuth) return;
+      if (res && res.success) { chatFails = 0; chatApplyAnswer(res, asked); }
+      else if (res && res.agree) chatNeedsNotice();
+      else if (res && res.authError) chatAuthLost();
+      else chatFails++;
+      chatShowStatus();
+    }
+    // A line under the room's rule when chat cannot do its job.
+    function chatStatusText() { return chatHalted ? t("chatSignInAgain") : chatFails >= 2 ? t("chatOffline") : ""; }
+    function chatShowStatus() { const el = byId("chat-status"); if (el) el.textContent = chatStatusText(); }
+    function chatNeedsNotice() {
+      if (appData.chat) appData.chat.agreed = false;
+      chatStopPolling();
+      if (activeTab === "chat") renderChatView();
+    }
+    // The server no longer accepts this sign-in for chat. Chat stops asking and leaves the verdict
+    // to the ordinary league refresh, which signs out only if the sign-in really is over.
+    function chatAuthLost() { chatHalted = true; chatStopPolling(); if (activeTab === "chat") renderChatView(); syncFromBackend(false); }
+    function chatApplyAnswer(res, asked) {
+      if (!res || !res.success || !res.chat) return;
+      const answers = res.chat.rooms || {}, flags = appData.chat;
+      let news = false, redraw = false, switched = false;
+      if (flags && (!!flags.general !== !!res.chat.general || !!flags.match !== !!res.chat.match)) {
+        flags.general = !!res.chat.general; flags.match = !!res.chat.match; switched = true;   // an organizer has just changed the switches
+      }
+      Object.keys(answers).forEach(function(room) {
+        const a = answers[room], st = chatState(room);
+        if (a.denied) { if (!st.denied && room === chatRoom) redraw = true; st.denied = true; st.list = []; st.out = []; st.loaded = true; return; }
+        if (st.denied && room === chatRoom) redraw = true;
+        st.denied = false; st.canPost = a.canPost !== false; st.mod = !!a.mod;
+        if (Number(a.head) > st.head) { st.head = Number(a.head); news = true; }
+        if (!asked[room]) return;
+        if (a.messages) {
+          // A cut page, a removal, or the first load: the page replaces what was shown. Otherwise it is added.
+          if (!st.loaded || a.replace || a.more !== undefined) { st.list = a.messages; st.more = !!a.more; }
+          else st.list = st.list.concat(a.messages.filter(function(m) { return m.s > st.last; }));
+        }
+        st.loaded = true; st.rev = Number(a.rev) || 0;
+        st.last = st.list.length ? st.list[st.list.length - 1].s : 0;
+        // Outgoing messages that have arrived take their place in the room. One the server did save, though
+        // its answer was lost, is recognised as the player's own message with the same words, saved no earlier
+        // than it was sent (give or take the clocks); each saved message accounts for one attempt only.
+        st.out = st.out.filter(function(o) {
+          return !st.list.some(function(m) { return o.s ? m.s === o.s : (o.failed && m.mine && !m.d && !m.claimed && m.x === o.x && m.t >= o.t - 3000 && (m.claimed = true)); });
+        });
+      });
+      if (news) chatNewsAt = Date.now();
+      if (switched) {
+        if (!chatOn()) showToast(t("chatOffNow"));
+        renderAuthBar();
+        if (activeTab === "chat") renderCurrentTab();   // back to Games when chat is off altogether, else to a room that is open
+        return;
+      }
+      if (activeTab === "chat" && document.visibilityState === "visible") chatMarkSeen(chatRoom);
+      if (redraw && activeTab === "chat") { chatDockDot(); renderChatView(); } else chatPaint(news);
+    }
+    async function chatLoadEarlier() {
+      const room = chatRoom, st = chatState(room), first = st.list.length ? st.list[0].s : 0;
+      if (!first || st.fetchingEarlier) return;
+      st.fetchingEarlier = true;
+      const res = await chatPost({ action: "chatSync", rooms: [{ room: room, before: first }] });
+      st.fetchingEarlier = false;
+      const a = res && res.success && res.chat && res.chat.rooms ? res.chat.rooms[room] : null;
+      if (!a || !a.older) return;
+      st.list = a.older.concat(st.list); st.more = !!a.more;
+      if (room === chatRoom) chatPaint(false, true);
+    }
+    // Away from the chat: once a minute, only the newest message numbers, to keep the dot on the Chat button honest.
+    async function chatPeek() {
+      if (!currentUser || activeTab === "chat" || chatHalted || !chatOn() || !chatFlags().agreed || document.visibilityState !== "visible" || navigator.onLine === false) return;
+      const rooms = chatAskable("");
+      if (!rooms.length) return;
+      const res = await chatPost({ action: "chatSync", rooms: rooms.map(function(room) { return { room: room, after: Number.MAX_SAFE_INTEGER }; }) });
+      if (!res || !res.success || !res.chat) return;
+      Object.keys(res.chat.rooms || {}).forEach(function(room) { const a = res.chat.rooms[room]; if (!a.denied && Number(a.head) > chatState(room).head) chatState(room).head = Number(a.head); });
+      chatDockDot();
+    }
+
+    // ---- writing ------------------------------------------------------------------------------
+    // The same tidying the server does, so the words on screen are the words that get saved.
+    function chatClean(v) { return String(v === undefined || v === null ? "" : v).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "").replace(/\n{3,}/g, "\n\n").trim(); }
+    function chatNewId() { return "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); }
+    // Who can be mentioned in this room. After kickoff a match room is for those who played and the organizers.
+    function chatMentionable(room) {
+      const me = myEmail(), g = chatRoomGame(room), played = {};
+      const limited = !!(g && hasKickedOff(g));
+      if (limited) (g.roster || []).filter(isRecordedParticipant).forEach(function(r) { played[r.email] = true; });
+      return Object.keys(appData.profiles || {}).map(function(key) { return Object.assign({ key: key }, appData.profiles[key]); }).filter(function(p) {
+        if (!p.fullName || p.key === me || p.email === me || String(p.status || "Active") !== "Active") return false;
+        return !limited || played[p.key] || p.role === "Admin" || (g && g.captainEmail === p.key);
+      });
+    }
+    // The players a message mentions: everyone whose "@Full Name" is in it.
+    function chatMentionIds(room, text) {
+      const lower = String(text).toLowerCase();
+      return chatMentionable(room).filter(function(p) {
+        const needle = "@" + String(p.fullName).toLowerCase();
+        for (let i = lower.indexOf(needle); i !== -1; i = lower.indexOf(needle, i + 1)) if (!/[0-9a-z_\u00c0-\uffff]/.test(lower.charAt(i + needle.length))) return true;
+        return false;
+      }).slice(0, 20).map(function(p) { return p.key; });
+    }
+    // The "@…" being typed just before the caret, if any.
+    function chatMentionQuery() {
+      const input = byId("chat-input"); if (!input) return null;
+      const value = String(input.value || ""), caret = typeof input.selectionStart === "number" ? Math.min(input.selectionStart, value.length) : value.length;
+      const upto = value.slice(0, caret), at = upto.lastIndexOf("@");
+      if (at === -1 || (at > 0 && !/[\s(]/.test(upto.charAt(at - 1)))) return null;
+      const query = upto.slice(at + 1);
+      return query.length > 30 || query.indexOf("\n") !== -1 ? null : { at: at, caret: caret, query: query.toLowerCase() };
+    }
+    function chatEveryoneWord() { return currentLang === "es" ? "todos" : "everyone"; }
+    function chatSuggest() {
+      const box = byId("chat-suggest"); if (!box) return;
+      const q = chatMentionQuery();
+      chatOptions = [];
+      if (q) {
+        const rank = function(p) { const name = String(p.fullName).toLowerCase(); return name.indexOf(q.query) === 0 ? 0 : name.split(/\s+/).some(function(w) { return w.indexOf(q.query) === 0; }) ? 1 : 2; };
+        chatOptions = chatMentionable(chatRoom).map(function(p) { return { key: p.key, name: p.fullName, rank: rank(p) }; }).filter(function(o) { return o.rank < 2; })
+          .sort(function(a, b) { return a.rank - b.rank || a.name.localeCompare(b.name); }).slice(0, 6);
+        if (chatState(chatRoom).mod && ("everyone".indexOf(q.query) === 0 || "todos".indexOf(q.query) === 0)) chatOptions.unshift({ everyone: true });
+        chatOptions = chatOptions.slice(0, 6);
+      }
+      box.hidden = !chatOptions.length;
+      box.innerHTML = chatOptions.map(function(o) {
+        return o.everyone
+          ? `<button type="button" role="option" onmousedown="event.preventDefault()" onclick="chatPickEveryone()" class="chat-pick tap bg-[#0b130f] text-white"><span><b class="text-[#00f59b]">@${escHtml(chatEveryoneWord())}</b> <span class="text-slate-400">${escHtml(t("chatEveryoneSub"))}</span></span></button>`
+          : `<button type="button" role="option" onmousedown="event.preventDefault()" onclick="chatPickMention('${escJsArg(o.key)}')" class="chat-pick tap bg-[#0b130f] text-white"><span>${escHtml(o.name)}</span></button>`;
+      }).join("");
+    }
+    function chatInsertMention(word) {
+      const input = byId("chat-input"), q = chatMentionQuery();
+      if (!input || !q) return;
+      const value = String(input.value || ""), caret = q.at + word.length + 2;
+      input.value = value.slice(0, q.at) + "@" + word + " " + value.slice(q.caret);
+      try { input.focus(); input.setSelectionRange(caret, caret); } catch (e) { try { input.selectionStart = input.selectionEnd = caret; } catch (e2) {} }
+      chatInputChanged();
+    }
+    function chatPickMention(key) { const p = profileFor(key); if (p && p.fullName) chatInsertMention(p.fullName); }
+    function chatPickEveryone() { chatInsertMention(chatEveryoneWord()); }
+    function chatInputChanged() {
+      const input = byId("chat-input"); if (!input) return;
+      chatDrafts[chatRoom] = input.value;
+      const left = CHAT_TEXT_MAX - String(input.value || "").length, count = byId("chat-count");
+      if (count) count.textContent = left < 0 ? t("chatTooLong", { n: CHAT_TEXT_MAX }) : left <= 100 ? t("chatLeft", { n: left }) : "";
+      try { const height = Number(input.scrollHeight) || 0; if (height) { input.style.height = "auto"; input.style.height = Math.min(132, Number(input.scrollHeight) || height) + "px"; } } catch (e) {}
+      chatSuggest();
+    }
+    function chatCoarsePointer() { try { return !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches); } catch (e) { return false; } }
+    // Enter sends where there is a keyboard; on a phone the return key starts a new line and the button sends.
+    function chatKey(e) {
+      const box = byId("chat-suggest"), open = !!(box && !box.hidden && chatOptions.length);
+      if (e.key === "Escape" && open) { box.hidden = true; chatOptions = []; if (e.stopPropagation) e.stopPropagation(); return; }
+      if (e.key !== "Enter" || e.shiftKey || e.isComposing || chatCoarsePointer()) return;
+      e.preventDefault();
+      if (open) { if (chatOptions[0].everyone) chatPickEveryone(); else chatPickMention(chatOptions[0].key); return; }
+      return chatSendDraft();
+    }
+    function chatSendDraft() {
+      const input = byId("chat-input"), room = chatRoom, st = chatState(room);
+      const text = chatClean(input ? input.value : chatDrafts[room]);
+      if (!text || !room || st.denied) return Promise.resolve();
+      if (text.length > CHAT_TEXT_MAX) { showToast(t("chatTooLong", { n: CHAT_TEXT_MAX }), true); return Promise.resolve(); }
+      const out = { c: chatNewId(), x: text, t: leagueNowMs(), n: currentUser.fullName, mine: 1, pending: true, ids: chatMentionIds(room, text) };
+      st.out.push(out);
+      chatDrafts[room] = "";
+      if (input) { input.value = ""; chatInputChanged(); }
+      triggerHaptic();
+      chatPaint(); chatScrollToEnd();
+      return chatDeliver(room, out);
+    }
+    async function chatDeliver(room, out) {
+      const st = chatState(room);
+      out.pending = true; out.failed = false;
+      const res = await chatPost({ action: "chatSend", room: room, text: out.x, clientId: out.c, mentions: out.ids });
+      if ((res && res.staleAuth) || chatState(room) !== st) return;      // another account is signed in now
+      out.pending = false;
+      if (res && res.success && res.sent) {
+        Object.assign(out, res.sent, { mine: 1 });
+        if (Number(out.s) > st.head) st.head = Number(out.s);
+        chatNewsAt = Date.now();
+        if (room === chatRoom) chatMarkSeen(room);
+        chatPaint();
+        await chatPoll();              // brings anything written meanwhile, and files this message in its place
+        return;
+      }
+      const drop = function() { st.out = st.out.filter(function(o) { return o !== out; }); };
+      if (res && res.agree) { drop(); chatDrafts[room] = out.x; chatNeedsNotice(); return; }
+      if (res && res.denied) { drop(); st.denied = true; showToast(res.error || t("chatClosed"), true); if (room === chatRoom && activeTab === "chat") renderChatView(); return; }
+      if (res && res.error && !res.slowDown && !res.authError) {
+        // Refused for good (too long, for instance): the words go back into the composer.
+        drop(); chatDrafts[room] = out.x;
+        const input = byId("chat-input"); if (input && room === chatRoom && !input.value) { input.value = out.x; chatInputChanged(); }
+        showToast(res.error, true); chatPaint(); return;
+      }
+      out.failed = true;
+      if (res && res.error) showToast(res.error, true);
+      chatPaint();
+      if (res && res.authError) chatAuthLost();
+    }
+    function chatOutgoing(clientId) { return chatState(chatRoom).out.filter(function(o) { return o.c === clientId; })[0] || null; }
+    function chatRetry(clientId) {
+      const out = chatOutgoing(clientId);
+      if (!out || out.pending) return Promise.resolve();
+      out.failed = false; out.pending = true; chatPaint();
+      return chatDeliver(chatRoom, out);
+    }
+    function chatDiscard(clientId) {
+      const st = chatState(chatRoom);
+      st.out = st.out.filter(function(o) { return o.c !== clientId || o.pending; });
+      chatPaint();
+    }
+
+    // ---- removing a message ---------------------------------------------------------------------
+    function confirmRemoveMessage(seq) {
+      confirmDialog({ icon: "trash", danger: true, title: t("chatRemoveTitle"), body: t("chatRemoveBody"), okLabel: t("chatRemoveOk"), onOk: function() { return chatRemove(seq); } });
+    }
+    async function chatRemove(seq) {
+      const room = chatRoom, asked = {};
+      setBusyButton("confirm-ok-btn", true);
+      const res = await chatPost({ action: "chatDelete", room: room, seq: Number(seq) });
+      setBusyButton("confirm-ok-btn", false);
+      if (res && res.staleAuth) return;
+      closeModal();
+      asked[room] = true;
+      if (res && res.success) chatApplyAnswer(res, asked);
+      else showToast((res && res.error) || t("errNetwork"), true);
+    }
+
+    // ---- what chat may notify about -------------------------------------------------------------
+    function openChatAlerts() {
+      const prefs = (currentUser && currentUser.chatPrefs) || {}, flags = chatFlags();
+      const row = function(kind, label) {
+        const chosen = ["all", "mention", "off"].indexOf(prefs[kind]) === -1 ? "mention" : prefs[kind];
+        return `<h4 class="text-sm font-bold text-white mt-4 mb-1.5">${escHtml(label)}</h4>
+          <div class="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="${escHtml(label)}">${["all", "mention", "off"].map(function(v) {
+            const on = v === chosen;
+            return `<button type="button" role="radio" aria-checked="${on}" onclick="setChatAlert('${kind}', '${v}')" class="tap rounded-xl border text-sm font-extrabold leading-tight px-1 ${on ? "bg-emerald-950 text-[#00f59b] border-[#00f59b]/60" : "seg-off"}">${escHtml(t("chatPref_" + v))}</button>`;
+          }).join("")}</div>`;
+      };
+      const warn = !appData.pushConfigured ? t("chatAlertsNoPush") : (currentUser && currentUser.notifyPref === "Email" ? t("chatAlertsEmailOnly") : "");
+      renderSheetModal(`${sheetHeader(escHtml(t("chatAlertsTitle")), escHtml(t("chatAlertsSub")), "bell")}
+        ${warn ? `<p class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/40 text-sm text-amber-300">${escHtml(warn)}</p>` : ""}
+        ${flags.general ? row("general", t("chatAlertsGeneral")) : ""}${flags.match ? row("match", t("chatAlertsMatch")) : ""}
+        <p class="text-xs text-slate-400 mt-4 leading-relaxed">${escHtml(t("chatAlertsNote"))}</p>`, "max-w-sm");
+    }
+    async function setChatAlert(kind, value) {
+      const payload = { action: "updateProfileDetails" };
+      payload[kind === "general" ? "chatGeneral" : "chatMatch"] = value;
+      await mutate("chat-alerts", payload, { closeSheet: false, okMessage: t("chatAlertsSaved") });
+      if (byId("modal-root").innerHTML) openChatAlerts();
+    }
+
+    // ---- arriving from a chat notification: ?chat=general or ?chat=<match> ------------------------
+    function readChatDeepLink() {
+      try {
+        const params = new URLSearchParams(location.search);
+        if (params.has("rsvp") || params.has("invite")) return;
+        const id = params.get("chat") || "";
+        if (/^[A-Za-z0-9_\-]{1,60}$/.test(id)) pendingChatLink = id;
+      } catch (e) {}
+    }
+    function applyChatDeepLinkIfReady() {
+      if (!pendingChatLink || !currentUser || finalHourSync.epoch !== authEpoch || editingSurfaceBusy()) return;
+      const id = pendingChatLink;
+      pendingChatLink = "";
+      try {
+        const url = new URL(location.href); url.searchParams.delete("chat");
+        history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+      } catch (e) {}
+      if (chatOn()) openChatRoom(id === CHAT_GENERAL ? CHAT_GENERAL : "g:" + id);
+    }
+    // =========================================================================
+    // PAST MATCHES AND ATTENDANCE
+    // =========================================================================
+    // Series that are still running. Stopped and finished ones stay in the Sheet only.
+    function visibleSeries() {
+      const today = getTodayIso();
+      return (appData.recurring || []).filter(function(sr) { return String(sr.Status) !== "Stopped" && String(sr.EndDate) >= today; });
+    }
+    // A played match: the result and who played. The server sends the list only to those who
+    // were in the match and to its organizers; everyone else is told so.
+    function openPastMatch(gameId) {
+      const g = findGame(gameId); if (!g) return;
+      const played = (g.roster || []).filter(isRecordedParticipant);
+      const score = g.hasScore ? `<p class="text-2xl font-extrabold text-white text-center">${escHtml(g.ScoreWhite)} – ${escHtml(g.ScoreDark)}</p>
+        <p class="text-xs text-slate-400 text-center mb-3">${escHtml(teamLabel("white"))} · ${escHtml(teamLabel("dark"))}</p>` : "";
+      const list = g.rosterHidden
+        ? `<p class="p-3 rounded-2xl bg-[#0b130f] border border-emerald-950 text-sm text-slate-300">${escHtml(t("whoPlayedHidden"))}</p>`
+        : (played.length ? `<div class="space-y-1.5">${played.map(function(r) {
+            return `<div class="w-full p-2 min-h-[44px] rounded-xl bg-[#111c16] border border-emerald-950 flex items-center gap-2.5">${renderAvatarBadge(r.fullName, "")}
+              <span class="min-w-0 flex-1"><span class="block text-sm font-bold text-white truncate">${escHtml(r.fullName)}</span>
+              ${r.guestNames && r.guestNames.length ? `<span class="block text-xs text-emerald-300">+${r.guestNames.length}: ${escHtml(r.guestNames.join(", "))}</span>` : ""}</span>${attendanceChip(r.email)}</div>`;
+          }).join("")}</div>${attendanceLegend()}` : `<p class="text-sm text-slate-500 italic">${escHtml(t("noneWord"))}</p>`);
+      renderSheetModal(`${sheetHeader(escHtml(g.Title), escHtml(whenLabel(g)) + " · " + escHtml(g.LocationName), "users")}${score}
+        <h4 class="text-xs font-bold uppercase tracking-wide text-slate-400 mb-1.5">${escHtml(t("whoPlayed"))}${g.rosterHidden ? "" : ` <span class="text-slate-500">${played.length}</span>`}</h4>${list}`);
+    }
+    // Attendance: matches a player was in, out of the matches that went ahead. The server sends
+    // the figures to admins always, and to players unless the league keeps them to admins.
+    function attendanceShown() { return !!(appData.participation && appData.participation.players); }
+    // [attended, out of] for "month" (this month), "all", or a month such as "2026-11".
+    function attendancePair(key, period) {
+      const row = attendanceShown() ? appData.participation.players[String(key || "")] : null;
+      if (!row) return null;
+      if (period === "all") return row.all;
+      const month = period === "month" ? String(appData.serverToday || getTodayIso()).slice(0, 7) : period;
+      return (row.m && row.m[month]) || [0, 0];
+    }
+    function attendancePercent(pair) { return pair[1] ? Math.round(100 * pair[0] / pair[1]) + "%" : "–"; }
+    function attendancePeriod() { return S().participationPeriod === "all" ? "all" : "month"; }
+    // What the league chose to show beside a name: "7" or "58%".
+    function attendanceText(key, period) {
+      const pair = attendancePair(key, period || attendancePeriod());
+      return !pair ? "" : (S().participationShow === "percent" ? attendancePercent(pair) : String(pair[0]));
+    }
+    function attendanceLabel(key) {
+      const all = attendancePeriod() === "all", pair = attendancePair(key, attendancePeriod());
+      if (!pair) return "";
+      if (S().participationShow !== "percent") return t(all ? "attCountAll" : "attCountMonth", { n: pair[0] });
+      return pair[1] ? t(all ? "attPctAll" : "attPctMonth", { p: Math.round(100 * pair[0] / pair[1]), a: pair[0], b: pair[1] }) : t("attNone");
+    }
+    function attendanceChip(key) {
+      const text = attendanceText(key);
+      return text ? `<span class="attend-chip shrink-0 px-1.5 rounded bg-emerald-950 text-emerald-300 text-[11px] font-bold" role="img" title="${escHtml(attendanceLabel(key))}" aria-label="${escHtml(attendanceLabel(key))}">${escHtml(text)}</span>` : "";
+    }
+    function attendanceWhoSees() { return t(S().participationVisible === "admins" ? "attAdminsOnly" : "attNotPrivate"); }
+    // One line under a list of names: what the figure is, and that it is not private.
+    function attendanceLegend() {
+      if (!attendanceShown()) return "";
+      const all = attendancePeriod() === "all", pct = S().participationShow === "percent";
+      return `<p class="attend-note text-xs text-slate-400 mt-2">${escHtml(t(pct ? (all ? "attLegendPctAll" : "attLegendPctMonth") : (all ? "attLegendCountAll" : "attLegendCountMonth")))} ${escHtml(attendanceWhoSees())}</p>`;
+    }
+    // The organizer's table: every player, for all time or one month, most matches first.
+    let attendanceMonth = "all";
+    function setAttendanceMonth(month) {
+      attendanceMonth = month; triggerHaptic();
+      const box = byId("attendance-table"); if (box) box.innerHTML = renderAttendanceTable();
+    }
+    function renderAttendanceTable() {
+      const part = appData.participation;
+      if (!attendanceShown() || !part.matches || !part.matches.all) return `<p class="text-sm text-slate-500 italic">${escHtml(t("attTableEmpty"))}</p>`;
+      const months = (part.months || []).filter(function(m) { return /^\d{4}-\d{2}$/.test(String(m)); }), period = months.indexOf(attendanceMonth) === -1 ? "all" : attendanceMonth;
+      const pick = function(value, label) {
+        const on = value === period;
+        return `<button type="button" role="radio" aria-checked="${on}" onclick="setAttendanceMonth('${escJsArg(value)}')" class="tap shrink-0 px-3 rounded-xl border text-sm font-extrabold ${on ? "bg-emerald-950 text-[#00f59b] border-[#00f59b]/60" : "seg-off"}">${escHtml(label)}</button>`;
+      };
+      const rows = Object.keys(part.players).map(function(key) {
+        const profile = profileFor(key) || {};
+        return { name: String(profile.fullName || key), pair: attendancePair(key, period) };
+      }).sort(function(a, b) {
+        return Number(!!b.pair[1]) - Number(!!a.pair[1]) || b.pair[0] - a.pair[0] || (b.pair[1] ? b.pair[0] / b.pair[1] : 0) - (a.pair[1] ? a.pair[0] / a.pair[1] : 0) || a.name.localeCompare(b.name);
+      });
+      return `<div class="flex flex-wrap gap-1.5 mb-2" role="radiogroup" aria-label="${escHtml(t("f_participationPeriod"))}">${pick("all", t("attAllTime"))}${months.map(function(m) { return pick(m, fmtDate(m + "-01", { month: "short", year: "numeric" })); }).join("")}</div>
+        <p class="text-xs text-slate-400 mb-2">${escHtml(t("attMatchesN", { n: part.matches[period] || 0 }))}</p>
+        <div class="space-y-1">${rows.map(function(r) {
+          return `<div data-attendance-row class="px-3 py-2 rounded-xl bg-[#0b130f] border border-emerald-950 flex items-center justify-between gap-2 text-sm"><span class="min-w-0 truncate text-slate-200">${escHtml(r.name)}</span> <b class="shrink-0 text-white">${escHtml(r.pair[1] ? t("attOf", { a: r.pair[0], b: r.pair[1] }) + " · " + attendancePercent(r.pair) : "–")}</b></div>`;
+        }).join("")}</div>
+        <p class="text-xs text-slate-400 mt-2 leading-relaxed">${escHtml(t("attTableNote"))}</p>`;
+    }
     function renderGamesTools() {
       if (!currentUser) return "";
       let tools = "";
       if (currentUser.isAdmin) {
-        const series = appData.recurring || [];
+        const series = visibleSeries();
         const past = (appData.games || []).filter(function(game) { return game.Date < getTodayIso(); }).slice().reverse().slice(0, 15);
         const later = (appData.games || []).filter(beyondSeriesHorizon).slice().sort(function(a, b) { return gameStartDate(a) - gameStartDate(b); });
         const noFields = activeFields().length === 0;
@@ -4843,7 +5705,8 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
           </div>
           ${setupDisclosure("series", "repeat", t("recurringSeries"), "", renderAdminSeries(true), series.length)}
           ${later.length ? setupDisclosure("latergames", "calendar", t("laterMatches"), t("laterMatchesHint"), `<div class="space-y-1.5">${later.map(adminGameRow).join("")}</div>`, later.length) : ""}
-          ${past.length ? setupDisclosure("pastgames", "clock", t("pastMatches"), "", `<div class="space-y-1.5">${past.map(adminGameRow).join("")}</div>`, past.length) : ""}`;
+          ${past.length ? setupDisclosure("pastgames", "clock", t("pastMatches"), "", `<div class="space-y-1.5">${past.map(adminGameRow).join("")}</div>`, past.length) : ""}
+          ${attendanceShown() ? setupDisclosure("attendance", "clipboard", t("attendanceTitle"), t("attendanceHint"), `<div id="attendance-table">${renderAttendanceTable()}</div>`) : ""}`;
         tools += setupDisclosure("games", "sliders", t("manageGames"), "", body);
       }
       if (standingsOn()) tools += `<button type="button" class="games-subnav" onclick="navigateTab('history')">${ic("trophy","w-4 h-4")}${escHtml(t("navStandings"))}</button>`;
@@ -4892,7 +5755,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       let league = "";
       if (admin) {
         const active = activeFields().length;
-        const enabled = FEATURE_GROUPS.reduce(function(total, group) { return total + group[1].filter(function(key) { return key !== "maxGuests" && F(key); }).length; }, 0);
+        const enabled = FEATURE_GROUPS.reduce(function(total, group) { return total + group[1].filter(function(key) { return S()[key] === true; }).length; }, 0);
         league = `<div class="settings-groups">
           <p class="settings-group-label">${escHtml(t("leagueSetup"))}</p>
           ${setupDisclosure("fields", "field", t("adm_fields"), t("fieldsSetupHelp"), renderAdminFields(), active)}
@@ -5274,6 +6137,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       } catch (e) {}
     }
     function applyMatchDeepLinkIfReady() {
+      applyChatDeepLinkIfReady();
       if (!pendingMatchLink || !currentUser || finalHourSync.epoch !== authEpoch || editingSurfaceBusy()) return;
       const id = pendingMatchLink;
       pendingMatchLink = "";
@@ -5461,6 +6325,9 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
           <button type="button" onclick="openDirectionsSheet('${escJsArg(id)}')" class="tap-lg press rounded-2xl bg-[#111c16] border border-emerald-900/60 text-white font-bold text-sm inline-flex items-center justify-center gap-2">${ic("nav", "w-[18px] h-[18px] text-emerald-300")}${escHtml(t("directions"))}</button>
           ${cal ? `<button type="button" onclick="openCalendarShareSheet('${escJsArg(id)}')" class="tap-lg press rounded-2xl bg-[#111c16] border border-emerald-900/60 text-white font-bold text-sm inline-flex items-center justify-center gap-2">${ic("calendar", "w-[18px] h-[18px] text-emerald-300")}${escHtml(t(F("featCalendar") ? "calShareBtn" : "shareMatch"))}</button>` : ""}
         </div>`;
+      if (chatRoomList().indexOf("g:" + id) !== -1) {
+        html += `<button type="button" onclick="openChatRoom('g:${escJsArg(id)}')" class="tap-lg press w-full mt-2 rounded-2xl bg-[#111c16] border border-emerald-900/60 text-white font-bold text-sm inline-flex items-center justify-center gap-2">${ic("chat", "w-[18px] h-[18px] text-emerald-300")}${escHtml(t("chatMatchBtn"))}</button>`;
+      }
       if (m.canManage) {
         html += `<button type="button" onclick="openOrganizerTools('${escJsArg(id)}')" class="tap-lg press w-full mt-2 rounded-2xl bg-amber-500/20 text-amber-300 border border-amber-500/40 font-extrabold text-base inline-flex items-center justify-center gap-2">${ic("bolt", "w-5 h-5")}<span>${escHtml(t("organizerTools"))}${m.isGameCaptain ? " · " + escHtml(t("youAreCaptain")) : ""}</span></button>`;
       }
@@ -5675,7 +6542,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
           <span class="min-w-0 flex-1"><span class="roster-person flex items-center gap-1 text-sm font-bold text-white min-w-0"><span class="roster-person-name">${i !== undefined ? (i + 1) + ". " : ""}${escHtml(r.fullName)}</span>${teamsOn ? ` <span class="text-[11px] font-mono text-slate-400 shrink-0">${escHtml(pos)}</span>` : ""}${gear ? `<span class="inline-flex gap-0.5 shrink-0">${gear}</span>` : ""}</span>
           ${r.needsReconfirm ? `<span class="block text-xs text-amber-300">${escHtml(t("awaitingReconfirm"))}</span>` : ""}${r.attendanceStatus === "NoShow" ? `<span class="block text-xs text-rose-300">${escHtml(t("noShowLabel"))}</span>` : ""}
           ${r.guestNames && r.guestNames.length ? `<span class="block text-xs text-emerald-300">+${r.guestNames.length}: ${escHtml(r.guestNames.join(", "))}</span>` : ""}
-          ${arrival && r.availabilityNote ? `<span class="block text-xs text-amber-300 truncate">${escHtml(timingLabel(r.availabilityNote))}</span>` : ""}</span>`;
+          ${arrival && r.availabilityNote ? `<span class="block text-xs text-amber-300 truncate">${escHtml(timingLabel(r.availabilityNote))}</span>` : ""}</span>${attendanceChip(r.email)}`;
         return cards
           ? `<button type="button" onclick="openPlayerCareerModal('${escJsArg(r.email)}')" class="roster-row tap w-full text-left p-2 rounded-xl bg-[#111c16] border border-emerald-950 flex items-center gap-2.5">${inner}</button>`
           : `<div class="roster-row w-full p-2 min-h-[44px] rounded-xl bg-[#111c16] border border-emerald-950 flex items-center gap-2.5">${inner}</div>`;
@@ -5690,6 +6557,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
         </div>
         <div id="roster-panel-${escHtml(id)}" role="tabpanel" aria-labelledby="roster-tab-${escHtml(id)}-${active}">${body}</div>
         ${active==="waitlist"&&list.length?`<p class="text-xs text-sky-300 mt-2">${escHtml(t("waitlistHint"))}</p>`:""}
+        ${list.length?attendanceLegend():""}
         ${list.length>6?`<button type="button" onclick="toggleRosterExpanded('${escJsArg(id)}')" aria-expanded="${expanded}" class="tap w-full mt-2 text-sm font-bold text-emerald-300">${escHtml(expanded?t("showLessRoster"):t("seeAllRoster",{n:active==="yes"?m.yesCount:list.length}))}</button>`:""}
       </section>`;
     }
@@ -6123,11 +6991,12 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       const today = getTodayIso();
       const rows = [];
       const editSub = F("featCaptains") ? t("toolEditSubCap") : t("toolEditSub");
+      if (m.kickedOff && !m.isCancelled) rows.push(toolRow("users", t("whoPlayed"), t("toolWhoPlayedSub"), `openPastMatch('${id}')`));
       if (m.isCancelled) {
         if (gf(g, "announcements")) rows.push(toolRow("megaphone", t("toolBlast"), t("toolBlastSubCancelled"), `openBlastSheet('${id}')`));
         if (isAdmin) {
           rows.push(toolRow("undo", t("toolRestore"), t("toolRestoreSub"), `confirmRestoreGame('${id}')`, { disabledReason: g.Date < today ? t("reasonPast") : "" }));
-          rows.push(toolRow("pencil", t("toolEdit"), editSub, `closeModal(); openGameForm('${id}')`));
+          rows.push(toolRow("pencil", t("toolEdit"), editSub, `closeModal(); openGameForm('${id}')`, { disabledReason: m.kickedOff ? t("reasonKickedOff") : "" }));
           rows.push(toolRow("trash", t("toolDelete"), t("toolDeleteSub"), `confirmDeleteGame('${id}')`, { danger: true }));
         }
       } else {
@@ -6138,7 +7007,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
         if (gf(g, "scores")) rows.push(toolRow("trophy", g.hasScore ? t("toolScoreEdit") : t("toolScore"), t("toolScoreSub"), `openScoreSheet('${id}')`, { disabledReason: !m.kickedOff ? t("reasonAfterKickoff") : "" }));
         if (F("featSmallSided") && !m.isConfirmed && !m.locked) rows.push(toolRow("bolt", t("toolSmallSided"), t("toolSmallSidedSub", { n: m.confirmedCount }), `confirmSmallSided('${id}')`, { disabledReason: m.confirmedCount < SMALL_SIDED_MIN_PLAYERS ? t("reasonNeedSmall", { n: SMALL_SIDED_MIN_PLAYERS }) : "" }));
         if (isAdmin) {
-          rows.push(toolRow("pencil", t("toolEdit"), editSub, `closeModal(); openGameForm('${id}')`));
+          rows.push(toolRow("pencil", t("toolEdit"), editSub, `closeModal(); openGameForm('${id}')`, { disabledReason: m.kickedOff ? t("reasonKickedOff") : "" }));
           rows.push(toolRow("ban", t("toolCancel"), t("toolCancelSub"), `confirmCancelGame('${id}')`, { danger: true, disabledReason: g.isPast ? t("reasonPast") : "" }));
         }
       }
@@ -6399,8 +7268,8 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
           </div>
           ${g.hasScore ? `<div class="history-score-meta text-right"><div class="text-base font-extrabold text-white whitespace-nowrap">${escHtml(g.ScoreWhite)} – ${escHtml(g.ScoreDark)}</div><div class="history-score-names text-[11px] text-slate-400">${escHtml(teamLabel("white"))} · ${escHtml(teamLabel("dark"))}</div></div>` : (scores ? `<span class="shrink-0 text-xs font-bold text-slate-400">${escHtml(t("noScore"))}</span>` : "")}
         </div>
-        <details class="mt-1.5"><summary class="tap flex items-center text-sm font-semibold text-emerald-300 cursor-pointer">${escHtml(t("whoPlayed"))}</summary>
-          <p class="text-sm text-slate-300 pb-1">${escHtml(yes.map(function(r) { return r.fullName; }).join(", ")) || escHtml(t("noneWord"))}</p></details>
+        ${g.rosterHidden ? `<p class="mt-1.5 text-xs text-slate-400">${escHtml(t("whoPlayedHidden"))}</p>` : `<details class="mt-1.5"><summary class="tap flex items-center text-sm font-semibold text-emerald-300 cursor-pointer">${escHtml(t("whoPlayed"))}</summary>
+          <p class="text-sm text-slate-300 pb-1">${escHtml(yes.map(function(r) { return r.fullName; }).join(", ")) || escHtml(t("noneWord"))}</p></details>`}
         ${gf(g, "motm") && g.motmWinnerName ? `<div class="mt-1 text-sm font-bold text-amber-300 flex items-center gap-1.5">${ic("star", "w-4 h-4")}${escHtml(t("motmIs", { name: g.motmWinnerName, n: g.motmWinnerVotes }))}</div>` : ""}
         ${gf(g, "motm") && myEntry && isRecordedParticipant(myEntry) && candidates.length && !(currentUser && isSystemAdminOnly(currentUser.email)) ? `
           <label class="block mt-2"><span class="text-xs font-bold uppercase tracking-wide text-slate-400">${escHtml(t("voteMotm"))}</span>
@@ -6500,7 +7369,12 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
         const cls = g.Status === "Cancelled" ? "text-slate-400 line-through" : ({ Yes: "text-[#00f59b]", Maybe: "text-amber-300", Waitlist: "text-sky-300", No: "text-rose-300" }[st] || "text-slate-400");
         const word = g.Status === "Cancelled" ? t("statusCancelledShort") : statusWord(st);
         const tag = isNext && g.Date >= today ? `<b class="text-emerald-300 mr-1.5">${escHtml(t("nextTag"))}</b>` : "";
-        return `<div class="px-3 py-2 rounded-xl ${isNext ? "bg-emerald-950/60 border border-emerald-800/50" : "bg-[#0b130f]"} flex justify-between items-center gap-2 text-sm"><span class="truncate text-slate-200">${tag}${escHtml(g.Title)} · ${escHtml(fmtDate(g.Date))}</span><b class="${cls} shrink-0">${escHtml(word)}</b></div>`;
+        const box = `px-3 py-2 rounded-xl ${isNext ? "bg-emerald-950/60 border border-emerald-800/50" : "bg-[#0b130f]"} flex justify-between items-center gap-2 text-sm`;
+        const line = `<span class="min-w-0 flex-1 truncate text-slate-200">${tag}${escHtml(g.Title)} · ${escHtml(fmtDate(g.Date))}</span><b class="${cls} shrink-0">${escHtml(word)}</b>`;
+        // A match that was played opens its result and who played.
+        return g.Date < today
+          ? `<button type="button" onclick="openPastMatch('${escJsArg(g.GameID)}')" class="tap w-full text-left ${box}">${line}${ic("chevRight", "w-4 h-4 text-slate-400 shrink-0", 2.4)}</button>`
+          : `<div class="${box}">${line}</div>`;
       };
       const isSys = isSystemAdminOnly(me);
       const statsBits = [];
@@ -6513,6 +7387,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
             <h3 class="text-lg font-extrabold text-white leading-tight">${escHtml(currentUser.fullName)}</h3>
             <p class="text-sm text-[#00f59b] break-all">${escHtml(currentUser.email)}</p>
             ${isSys || !statsBits.length ? "" : `<p class="text-xs text-slate-400 mt-0.5">${escHtml(statsBits.join(" · "))}</p>`}
+            ${attendancePair(me, "all") ? `<p class="text-xs text-slate-300 mt-1">${escHtml(t("attMine", { month: attendanceText(me, "month"), all: attendanceText(me, "all") }))} <span class="text-slate-400">${escHtml(attendanceWhoSees())}</span></p>` : ""}
           </div>
           ${closeBtn()}
         </div>
@@ -6567,6 +7442,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       resetSetupUi();
       const u = currentUser;
       authEpoch++; pushVaultState=null; adminSettingsDraft={}; Object.keys(pendingGameChanges).forEach(function(k){delete pendingGameChanges[k];});
+      chatStopPolling();
       oneSignalChoiceRevision++; oneSignalActionBusy=false;
       if (u && !silent) apiPost({ action: "logout", requesterEmail: u.email, requesterPin: u.pin }, { silent: true, noAuth: true });
       currentUser = null;
@@ -6833,6 +7709,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
     function preferredFieldName() { const g=upcomingGames().find(function(x){return x.Status!=="Cancelled";});return g ? g.LocationName : ((activeFields()[0]||{}).Name||""); }
     function openGameForm(gameId) {
       const g = gameId ? findGame(gameId) : null;
+      if (g && hasKickedOff(g)) { showToast(t("reasonKickedOff"), true); return; }   // its date, time and place are history
       const s = S();
       const captains = F("featCaptains");
       const caps = Object.keys(appData.profiles || {}).map(function(k) { return Object.assign({ key: k }, appData.profiles[k]); })
@@ -6884,7 +7761,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       return changes.length?`<div class="mt-2 space-y-1">${changes.map(function(change){const c=change.config||{};return `<p class="text-xs text-amber-300"><b>${escHtml(t("scheduledFrom",{date:fmtDate(change.effectiveDate)}))}:</b> ${escHtml(formatDaysBadges(c.DaysOfWeek))} · ${escHtml(fmtTime(c.Time))} · ${escHtml(c.LocationName||"")}</p>`;}).join("")}</div>`:"";
     }
     function renderAdminSeries(embedded) {
-      const list = appData.recurring || [];
+      const list = visibleSeries();
       return adminCard("repeat", escHtml(t("adm_series")), `
         <p class="text-sm text-slate-400 mb-3">${escHtml(t("seriesHelp"))}</p>
         ${embedded ? "" : `<button type="button" onclick="openSeriesForm('')" class="tap-lg w-full rounded-2xl neon-btn text-base mb-4 inline-flex items-center justify-center gap-2">${ic("plus", "w-5 h-5", 2.6)}${escHtml(t("newSeries"))}</button>`}
@@ -7052,6 +7929,7 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       const list = all.filter(function(p) { return !q || String(p.fullName).toLowerCase().indexOf(q) !== -1 || String(p.email).indexOf(q) !== -1; });
       const rows = list.map(function(p) {
           const chips = [];
+          const attended = attendanceChip(p.email); if (attended) chips.push(attended);
           if (p.role === "Admin") chips.push(`<span class="text-amber-300">${ic("shield", "w-4 h-4")}</span>`);
           if (teams && p.defaultTeam) chips.push(shirtDot(teamShirt(p.defaultTeam === "A" ? "white" : "dark")));
           if (String(p.status) === "Suspended") chips.push(`<span class="px-1.5 rounded bg-rose-950 text-rose-300 text-[11px] font-bold">${escHtml(t("suspended"))}</span>`);
@@ -7062,13 +7940,14 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
             <span class="min-w-0 flex-1"><span class="block text-sm font-bold text-white truncate">${escHtml(p.fullName)}</span><span class="block text-xs text-slate-400 truncate">${escHtml(p.email)}</span></span>
             <span class="flex items-center gap-1 shrink-0">${chips.join("")}</span>${ic("chevRight", "w-4 h-4 text-slate-400", 2.4)}</button>`;
         }).join("") || `<p class="text-sm text-slate-500 italic">${escHtml(t("noneWord"))}</p>`;
-      if (rowsOnly) return rows;
+      const body = rows + (list.length ? attendanceLegend() : "");
+      if (rowsOnly) return body;
       return adminCard("users", escHtml(t("adm_players")) + ` <span class="text-sm text-slate-400 font-semibold">${all.length}</span>`, `
         <div class="relative mb-3">
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">${ic("search", "w-5 h-5")}</span>
           <input id="player-search" type="search" enterkeyhint="search" value="${escHtml(playerFilter)}" oninput="updatePlayerSearch(this.value)" placeholder="${escHtml(t("searchPlayersPh"))}" class="tap w-full pl-11 pr-3.5 rounded-2xl bg-[#0b130f] border border-emerald-900 text-base text-white">
         </div>
-        <div id="players-results" class="space-y-1.5">${rows}</div>
+        <div id="players-results" class="space-y-1.5">${body}</div>
       `, "", "hi_players");
     }
     function openPlayerAdminSheet(email) {
@@ -7167,12 +8046,15 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       ["grpAnswers", ["rsvpOpens", "featMaybe"]],
       ["grpMatchDay", ["featTeams", "trackBall", "trackPinnies", "trackGK", "featArrival", "featCaptains", "featAnnouncements", "featSmallSided"]],
       ["grpAfter", ["featScores", "featMotm", "featAttendance", "featLateDrops"]],
+      ["grpAttendance", ["participationVisible", "participationPeriod", "participationShow"]],
+      ["grpChat", ["featChatGeneral", "featChatMatch"]],
       ["grpCard", ["featWeather", "featCalendar", "featStoryCards", "featRules"]],
       ["grpGuests", ["maxGuests"]],
       ["grpMessages", ["msgDayBefore", "msgMatchDay", "msgGameOn", "msgConfirm", "msgMaybeMorning", "msgTwoHour", "msgOneHour"]]
     ];
     const FEATURE_ICONS = { featTeams: "shirt", trackBall: "ball", trackPinnies: "vest", trackGK: "glove", featArrival: "clock", featCaptains: "shield", featAnnouncements: "megaphone", featSmallSided: "bolt",
       featScores: "trophy", featMotm: "star", featAttendance: "clipboard", featLateDrops: "alert", featWeather: "cloud", featCalendar: "calendar", featStoryCards: "image", featRules: "book",
+      participationVisible: "users", participationPeriod: "calendar", participationShow: "clipboard", featChatGeneral: "chat", featChatMatch: "calendar",
       rsvpOpens: "clock", featMaybe: "help", maxGuests: "users", msgDayBefore: "mail", msgMatchDay: "bell", msgGameOn: "checkCircle", msgConfirm: "check", msgMaybeMorning: "help", msgTwoHour: "clock", msgOneHour: "clock" };
     function featureBlockedReason(key) {
       const s = S();
@@ -7181,8 +8063,24 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
       if (key === "msgMaybeMorning" && !s.featMaybe) return t("needsMaybe");
       return "";
     }
+    // Settings that are one choice out of two, not a switch.
+    const FEATURE_CHOICES = { participationVisible: ["everyone", "admins"], participationPeriod: ["month", "all"], participationShow: ["count", "percent"] };
     function featureRow(key) {
       const iconBox = `<span class="feature-symbol w-9 h-9 shrink-0 rounded-xl bg-emerald-950 text-[#00f59b] inline-flex items-center justify-center">${ic(FEATURE_ICONS[key], "w-[18px] h-[18px]")}</span>`;
+      if (FEATURE_CHOICES[key]) {
+        const options = FEATURE_CHOICES[key], chosen = options.indexOf(S()[key]) === -1 ? options[0] : S()[key];
+        return `<div class="feature-choice pl-3 pr-1.5 py-1.5 rounded-2xl bg-[#0b130f] border border-emerald-950">
+          <div class="flex items-center gap-2">
+            ${iconBox}
+            <div class="min-w-0 flex-1 py-1"><span class="block text-sm font-bold text-white">${escHtml(t("f_" + key))}</span><span class="block text-xs text-slate-400 leading-snug">${escHtml(t("fd_" + key))}</span></div>
+            ${infoBtn("fi_" + key, t("f_" + key))}
+          </div>
+          <div id="ft-${key}" class="grid grid-cols-2 gap-1.5 mt-1.5 mb-1 pr-1.5" role="radiogroup" aria-label="${escHtml(t("f_" + key))}">${options.map(function(v) {
+            const on = v === chosen;
+            return `<button type="button" role="radio" aria-checked="${on}" onclick="setFeature('${key}', '${v}')" class="tap rounded-xl border text-sm font-extrabold leading-tight px-1 ${on ? "bg-emerald-950 text-[#00f59b] border-[#00f59b]/60" : "seg-off"}">${escHtml(t(key + "_" + v))}</button>`;
+          }).join("")}</div>
+        </div>`;
+      }
       if (key === "rsvpOpens") {
         const current = ["matchday", "24h", "7d"].indexOf(S().rsvpOpens) === -1 ? "matchday" : S().rsvpOpens;
         return `<div class="feature-answers pl-3 pr-1.5 py-1.5 rounded-2xl bg-[#0b130f] border border-emerald-950">
@@ -7291,8 +8189,15 @@ body.light-mode .pp-story-status[data-error="true"] { color:#a32332; }
         <div class="grid grid-cols-2 gap-2 text-sm">
           <div class="p-3 rounded-2xl bg-[#0b130f] border border-emerald-950"><div class="text-xs text-slate-400">${escHtml(t("emailQuota"))}</div><div class="text-lg font-extrabold ${sys.emailQuotaLeft !== undefined && sys.emailQuotaLeft < 20 ? "text-amber-300" : "text-white"}">${sys.emailQuotaLeft === undefined || sys.emailQuotaLeft < 0 ? "—" : sys.emailQuotaLeft}</div></div>
           <div class="p-3 rounded-2xl bg-[#0b130f] border border-emerald-950"><div class="text-xs text-slate-400">${escHtml(t("pushStatus"))}</div><div class="text-lg font-extrabold ${appData.pushConfigured ? "text-[#00f59b]" : "text-amber-300"}">${escHtml(appData.pushConfigured ? t("onWord") : t("offWord"))}</div></div>
+          <div class="p-3 rounded-2xl bg-[#0b130f] border border-emerald-950"><div class="text-xs text-slate-400">${escHtml(t("serverTimeLbl"))}</div><div class="text-lg font-extrabold text-white">${lastServerMs === null ? "–" : escHtml(t("serverTimeValue", { n: lastServerMs }))}</div></div>
         </div>
         <p class="text-xs text-slate-400 mt-2">${escHtml(t("quotaHelp"))}</p>
+        <div class="feature-row flex items-center gap-2 pl-3 pr-1.5 py-1.5 mt-3 rounded-2xl bg-[#0b130f] border border-emerald-950">
+          <span class="feature-symbol w-9 h-9 shrink-0 rounded-xl bg-emerald-950 text-[#00f59b] inline-flex items-center justify-center">${ic("bolt", "w-[18px] h-[18px]")}</span>
+          <label for="ft-fastReads" class="feature-copy min-w-0 flex-1 cursor-pointer py-1"><span class="block text-sm font-bold text-white">${escHtml(t("f_fastReads"))}</span><span class="block text-xs leading-snug text-slate-400">${escHtml(t("fd_fastReads"))}</span></label>
+          ${infoBtn("fi_fastReads", t("f_fastReads"))}
+          <label class="feature-toggle switch-hit pr-1" for="ft-fastReads"><span class="switch"><input id="ft-fastReads" type="checkbox" role="switch" ${s.fastReads !== false ? "checked" : ""} onchange="setFeature('fastReads', this.checked, this)" aria-label="${escHtml(t("f_fastReads"))}"><span class="track"><span class="thumb"></span></span></span></label>
+        </div>
       `, "", "hi_settings");
     }
     function saveLeagueSettingsForm() {
@@ -8318,6 +9223,7 @@ function storyCardContextChanged() { PitchPulseStoryCards.contextChanged(); }
 
     applyThemeAndLanguageUI();
     readMatchDeepLink();
+    readChatDeepLink();
     readEmailRsvpLink();
     handleInviteLink();
     renderAuthBar();
